@@ -1,4 +1,4 @@
-import { pakete, site } from '../data/site';
+import { faq, pakete, site } from '../data/site';
 import { absoluteUrl } from './url';
 
 /**
@@ -65,6 +65,15 @@ export function startseiteSchema() {
         hasCredential: site.founder.credentials.map((name) => ({
           '@type': 'EducationalOccupationalCredential',
           name,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${base}/#fragen`,
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.frage,
+          acceptedAnswer: { '@type': 'Answer', text: f.antwort },
         })),
       },
       {
