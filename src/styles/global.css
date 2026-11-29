@@ -429,3 +429,17 @@ mark {
   .faq details[open] p { animation: faq-in .4s var(--ease-out); }
   @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
 }
+
+/* Rhythmus der Abschnitte: dunkel und hell im Wechsel (Einstieg, Preise, Leistungen, Ablauf, Über mich, Fragen, Kontakt).
+   „Über mich“ ist dunkel, damit Ablauf, Über mich und Fragen nicht zu einer Fläche verschmelzen. */
+.section.dark .about-text { color: #C9CDD1; }
+.section.dark .stats div { border-top-color: #3A4046; }
+.section.dark .stats span { color: var(--stone-light); }
+.section.dark .about-split .facts { border-top-color: #2E3339; }
+.section.dark .about-split .facts div { border-bottom-color: #2E3339; }
+.section.dark .about-split .facts span:first-child { color: var(--stone-light); }
+.section.dark .about-split .facts span:last-child { color: #E3E5E7; }
+.section.dark .about-split .portrait { background: #1A1D21; }
+/* Markierung auf dunklem Grund: leiser Messington statt beiger Fläche */
+.section.dark mark { color: var(--white); background-image: linear-gradient(rgba(201, 180, 143, .26), rgba(201, 180, 143, .26)); }
+.section.dark ::selection { background: var(--brass-soft); color: var(--ink); }
