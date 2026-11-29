@@ -412,3 +412,20 @@ mark {
   .plan:hover { transform: none; box-shadow: none; }
   .btn:active::before { transform: scaleX(1); transform-origin: left center; transition-duration: .2s; }
 }
+
+/* Häufige Fragen */
+.faq { border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--hair); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 22px 0; font-size: clamp(17px, 1.7vw, 20px); font-weight: 500; color: var(--ink); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-family: var(--f-mono); font-size: 18px; color: var(--brass);
+  transition: transform .35s var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--graphite); }
+.faq summary:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
+.faq details p { padding: 0 48px 24px 0; max-width: 68ch; color: var(--graphite); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq details[open] p { animation: faq-in .4s var(--ease-out); }
+  @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
+}

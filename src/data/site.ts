@@ -144,3 +144,61 @@ export const navigation = [
   { href: '#ablauf', label: 'Ablauf' },
   { href: '#ueber', label: 'Über mich' },
 ];
+
+/*
+ * Häufige Fragen. Preise und Dauer kommen aus den CMS-Einstellungen, damit FAQ, Preisliste,
+ * strukturierte Daten und llms.txt immer dasselbe sagen.
+ */
+const paket = (name: string): Paket => {
+  const p = pakete.find((x) => x.name === name);
+  if (!p) throw new Error(`Paket „${name}“ fehlt in src/content/einstellungen/preise.json`);
+  return p;
+};
+const euro = (n: number): string => `${new Intl.NumberFormat('de-DE').format(n)} €`;
+const preisText = (p: Paket): string => `${p.ab ? 'ab ' : ''}${euro(p.preis)}`;
+
+export interface Frage {
+  frage: string;
+  antwort: string;
+}
+
+const start = paket('Start-Website');
+const business = paket('Business-Website');
+const shop = paket('Shopify-Shop');
+const automatisierung = paket('Automatisierung');
+const care = betreuung[0];
+
+export const faq: Frage[] = [
+  {
+    frage: 'Was kostet eine Website bei Calmwerk?',
+    antwort: `Eine Start-Website kostet ${preisText(start)}, eine Business-Website ${preisText(business)}, ein Shopify-Shop ${preisText(shop)}. Nach dem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. Alle Preise sind netto.`,
+  },
+  {
+    frage: 'Wie lange dauert es, bis meine Website online ist?',
+    antwort: `Eine Start-Website ist in ${start.dauer} fertig, eine Business-Website oder ein Shop in ${business.dauer}. Die Zeit läuft, sobald Texte, Bilder und Zugänge vorliegen.`,
+  },
+  {
+    frage: 'Für wen arbeitet Calmwerk?',
+    antwort: `Für kleine und mittlere Unternehmen in ${site.areaServed.join(', ')} und Umgebung, zum Beispiel Handwerk, Praxen, Studios, Handel und Dienstleister. Termine finden vor Ort in Karlsruhe oder online statt.`,
+  },
+  {
+    frage: 'Was bedeutet Automatisierung konkret?',
+    antwort: `Abläufe, die heute von Hand laufen, erledigen sich selbst: Online-Terminbuchung, automatische Antworten auf Anfragen, Daten zwischen Ihren Programmen verbinden oder wöchentliche Berichte. Eine Automatisierung kostet ${preisText(automatisierung)}.`,
+  },
+  {
+    frage: 'Baut Calmwerk auch Online-Shops?',
+    antwort: `Ja, mit Shopify und einem eigenen Theme statt einer Standardvorlage. Zahlung, Versand und Rechtstexte sind eingebunden. Ein Shop kostet ${preisText(shop)}.`,
+  },
+  {
+    frage: 'Kann ich die Website später selbst pflegen?',
+    antwort: 'Ja. Texte, Bilder und Preise ändern Sie selbst über eine einfache Oberfläche. Zur Übergabe gehören eine Schulung und eine kurze Anleitung.',
+  },
+  {
+    frage: 'Was passiert nach dem Livegang?',
+    antwort: `Auf Wunsch übernimmt Calmwerk Updates, Backups, Sicherheit und kleine Änderungen, ab ${euro(care!.preis)} im Monat und monatlich kündbar.`,
+  },
+  {
+    frage: 'Wie läuft die Bezahlung?',
+    antwort: zahlungshinweis,
+  },
+];
