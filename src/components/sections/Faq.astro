@@ -1,0 +1,24 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { faq } from '../../data/site';
+---
+
+<!-- Häufige Fragen: aufklappbar, ohne JavaScript; dieselben Texte stehen als FAQPage in den strukturierten Daten. -->
+<section class="section" id="fragen" aria-labelledby="fragen-title">
+  <div class="wrap">
+    <SectionHead label="Häufige Fragen" titleId="fragen-title">
+      Kurz beantwortet.
+      <Fragment slot="lede">Was Kunden vor dem ersten Gespräch am häufigsten wissen wollen.</Fragment>
+    </SectionHead>
+    <div class="faq">
+      {
+        faq.map((f) => (
+          <details>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
