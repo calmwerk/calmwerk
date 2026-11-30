@@ -70,7 +70,7 @@ export const site = {
   legalName: 'Calmwerk – Philipp Kremer',
   claim: 'Digitale Systeme, die ruhig laufen.',
   description:
-    'Calmwerk baut digitale Systeme für kleine und mittlere Unternehmen in Karlsruhe: Website oder Shop als Fundament, darauf Automatisierung und KI. Festpreis, 3–4 Wochen, ein Ansprechpartner.',
+    'Calmwerk baut Websites, Shops, Automatisierung und KI für kleine Unternehmen in Karlsruhe. Zum Festpreis, in 3–4 Wochen, mit einem Ansprechpartner.',
   shortDescription:
     'Websites, Shops und Automatisierung für kleine und mittlere Unternehmen in Karlsruhe. Festpreis, 3–4 Wochen, ein Ansprechpartner.',
   email: firma.email,
