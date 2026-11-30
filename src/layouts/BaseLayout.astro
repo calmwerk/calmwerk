@@ -1,6 +1,7 @@
 ---
 import fontUrl from '../assets/fonts/instrument-sans-var.woff2?url';
 import { absoluteUrl, withBase } from '../lib/url';
+import { scriptJson } from '../lib/json';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -82,7 +83,7 @@ const ogImage = absoluteUrl(site.ogImage);
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={scriptJson(jsonLd)} />}
   </head>
   <body>
     <slot />
