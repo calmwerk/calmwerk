@@ -92,8 +92,8 @@ export const site = {
   },
   areaServed: firma.region,
   /** Pfad relativ zur Website. */
-  ogImage: 'assets/img/og-image.png',
-  ogImageAlt: 'Calmwerk Logo auf dunklem Grund',
+  ogImage: 'assets/img/og-calmwerk.png',
+  ogImageAlt: 'Calmwerk: Digitale Systeme, die ruhig laufen. Vorschau der Website mit Projekten',
   themeColor: '#F3F3F0',
 } as const;
 
