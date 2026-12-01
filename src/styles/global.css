@@ -485,3 +485,18 @@ body:has(.site-header.on-dark)::before { background: var(--ink); }
 .more-plans summary::after { content: "+"; font-size: 18px; color: var(--ink); transition: transform .3s var(--ease-out); }
 .more-plans[open] summary::after { transform: rotate(45deg); }
 .more-plans:not([open]) summary { border-bottom: 1px solid var(--ink); }
+
+/* Stapel-Symbol: drei Lagen, die eigene in Messing. Zeigt die Schicht auch auf kleinen Bildschirmen. */
+.stack-mark { display: grid; gap: 14px; align-content: start; }
+.stack-icon { display: grid; gap: 4px; width: 44px; justify-items: center; }
+.stack-icon i { display: block; height: 6px; border-radius: 2px; background: #3A4046; }
+.stack-icon i:nth-child(1) { width: 50%; }
+.stack-icon i:nth-child(2) { width: 75%; }
+.stack-icon i:nth-child(3) { width: 100%; }
+.stack-icon i.aktiv { background: var(--brass-soft); }
+.stack-basis { font-size: 13px !important; color: var(--brass-soft) !important; margin-bottom: 6px; letter-spacing: .01em; }
+@media (max-width: 900px) {
+  .stack-mark { grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
+  .stack-icon { width: 52px; }
+  .stack-icon i { height: 7px; }
+}
