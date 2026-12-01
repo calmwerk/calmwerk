@@ -8,7 +8,7 @@ import preiseJson from '../content/einstellungen/preise.json';
 import startseiteJson from '../content/einstellungen/startseite.json';
 
 /*
- * Inhalte, die im CMS (/admin/) gepflegt werden, liegen als JSON in src/content/einstellungen/.
+ * Inhalte aus dem Calmwerk CMS (cms.calmwerk.de) liegen als JSON in src/content/einstellungen/ (scripts/cms-sync.mjs).
  * Hier werden sie beim Build geprüft – ein Tippfehler im CMS bricht den Build mit klarer Meldung ab,
  * statt eine kaputte Seite zu veröffentlichen.
  */
