@@ -48,6 +48,11 @@ diese Erfahrung zu Unternehmen in der Region.
 Die Seite, die Sie hier im Quelltext sehen, hält, was Calmwerk verspricht: schnell, ohne Cookies,
 ohne Tracking, Schriften vom eigenen Server, barrierefrei gebaut.
 
+**Inhalte pflegen:** Referenzen, „Über mich“, Firmendaten und Preise kommen aus dem
+[Calmwerk CMS](https://cms.calmwerk.de/admin) (Mandant „Calmwerk“). Nach dem Speichern baut GitHub Actions die
+Seite neu; `scripts/cms-sync.mjs` lädt dabei Texte und Bilder und legt sie unter `src/content` und `src/assets` ab.
+Besucher haben keinen Kontakt zum CMS. Lokal: `npm run cms:sync`, dann `npm run dev`.
+
 <p align="center">
   <img src="public/assets/img/og-startseite.png" alt="Startseite von calmwerk.de" width="720">
 </p>
