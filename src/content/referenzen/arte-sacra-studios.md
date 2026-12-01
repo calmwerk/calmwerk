@@ -1,5 +1,6 @@
 ---
 title: "Arte Sacra Studios"
+art: "referenz"
 branche: "Modelabel"
 ort: "Karlsruhe"
 order: 2

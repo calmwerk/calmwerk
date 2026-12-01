@@ -1,5 +1,6 @@
 ---
 title: "JD Cosmetics · TIMEOUT"
+art: "referenz"
 branche: "Kosmetikinstitut"
 ort: "Annweiler"
 order: 3
