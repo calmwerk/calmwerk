@@ -14,7 +14,8 @@ const home = variant === 'home';
 <header class="site-header" id={home ? 'top' : undefined}>
   <div class="wrap">
     <a class="brand" href={home ? '#top' : withBase()} aria-label="Calmwerk, zur Startseite">
-      <img src={withBase('assets/img/logo.svg')} alt="Calmwerk" width="172" height="18" />
+      <img class="logo-light" src={withBase('assets/img/logo.svg')} alt="Calmwerk" width="172" height="18" />
+      <img class="logo-dark" src={withBase('assets/img/logo-negativ.svg')} alt="" width="172" height="18" />
     </a>
     {
       home ? (

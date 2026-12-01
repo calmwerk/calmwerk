@@ -123,12 +123,6 @@ export const ablauf: Schritt[] = [
   { titel: 'Übergabe und Betreuung', text: 'Prüfung auf Smartphone, Ladezeit und Rechtliches, Schulung und auf Wunsch laufende Betreuung.', dauer: 'Livegang' },
 ];
 
-export const prinzipien = [
-  { titel: 'Festpreis', text: 'Keine Abrechnung nach Stunden, keine Überraschungen auf der Rechnung.' },
-  { titel: 'Ein Ansprechpartner', text: 'Von der Beratung bis zum Code sprechen Sie mit derselben Person.' },
-  { titel: 'Gebaut zum Wachsen', text: 'Jede Website ist von Anfang an bereit für Automatisierungen.' },
-];
-
 export const fakten: [string, string][] = [
   ['Ausbildung', 'Fachinformatiker Anwendungsentwicklung'],
   ['Erfahrung', '8 Jahre Softwareentwicklung'],
