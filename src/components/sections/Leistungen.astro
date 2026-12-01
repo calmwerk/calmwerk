@@ -9,19 +9,22 @@ import { schichten } from '../../data/site';
       Ein System aus drei Schichten, das mit Ihnen wächst.
       <Fragment slot="lede">Viele Agenturen liefern eine Website und sind dann fertig. Calmwerk baut so, dass später Automatisierungen und KI andocken können, ohne neu anzufangen.</Fragment>
     </SectionHead>
-    <div class="layers">
+    <!-- Drei Schichten übereinander, von oben nach unten: Präsenz trägt Prozesse, Prozesse tragen KI. -->
+    <ol class="stack">
       {
-        schichten.map((schicht) => (
-          <article class="layer">
-            <span class="mono">Schicht {schicht.nummer}</span>
-            <h3>{schicht.titel}</h3>
-            <p>{schicht.text}</p>
+        [...schichten].reverse().map((schicht) => (
+          <li class="stack-layer" style={`--stufe:${schicht.nummer}`}>
+            <span class="stack-num" aria-hidden="true">0{schicht.nummer}</span>
+            <div class="stack-head">
+              <h3>{schicht.titel}</h3>
+              <p>{schicht.text}</p>
+            </div>
             <ul>
               {schicht.punkte.map((punkt) => <li>{punkt}</li>)}
             </ul>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>

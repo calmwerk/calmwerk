@@ -27,8 +27,11 @@ function initMenu(): void {
 function initHeader(): void {
   const header = document.querySelector('.site-header');
   if (!header) return;
+  // Über dem dunklen Einstieg wird die Kopfzeile dunkel, danach wieder hell.
+  const dunkel = document.querySelector<HTMLElement>('.hero-dark');
   const onScroll = (): void => {
     header.classList.toggle('scrolled', window.scrollY > 8);
+    if (dunkel) header.classList.toggle('on-dark', dunkel.getBoundingClientRect().bottom > header.getBoundingClientRect().height);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -120,6 +123,10 @@ function initMail(): void {
 initMail();
 initMenu();
 initHeader();
+// „Weitere Pakete“: auf großen Bildschirmen offen, auf dem Smartphone zugeklappt.
+document.querySelectorAll<HTMLDetailsElement>('details[data-open-wide]').forEach((d) => {
+  d.open = window.matchMedia('(min-width: 901px)').matches;
+});
 initCopyButtons();
 initYear();
 initMarks();

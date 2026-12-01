@@ -18,7 +18,7 @@ const karten = [
   <div class="wrap">
     <SectionHead label="Preise" titleId="preise-title">
       Feste Pakete, feste Preise.
-      <Fragment slot="lede">Sie wissen vorher, <mark>was es kostet und wann es fertig ist</mark>. Nach dem Erstgespräch erhalten Sie ein Festpreisangebot.</Fragment>
+      <Fragment slot="lede">Sie wissen vorher, was es kostet und wann es fertig ist. Nach dem Erstgespräch erhalten Sie ein Festpreisangebot.</Fragment>
     </SectionHead>
 
     <div class="plans">
@@ -39,13 +39,13 @@ const karten = [
       }
     </div>
 
-    <div class="more-plans">
-      <p class="label">Weitere Pakete</p>
+    <details class="more-plans" data-open-wide>
+      <summary class="label">{`Weitere Pakete und Betreuung · ${weitere.length + mehrBetreuung.length}`}</summary>
       <ul>
         {weitere.map((p) => <li><b>{p.name}</b><span>{p.inhalt}</span><span class="mono">{formatEuro(p.preis, p.ab)}</span></li>)}
         {mehrBetreuung.map((b) => <li><b>{b.name}</b><span>{b.text}</span><span class="mono">{formatEuro(b.preis, b.ab)} / Monat</span></li>)}
       </ul>
-    </div>
-    <p class="mono note">{zahlungshinweis}</p>
+    </details>
+    <p class="note small">{zahlungshinweis}</p>
   </div>
 </section>
