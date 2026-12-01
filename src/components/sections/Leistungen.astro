@@ -1,6 +1,9 @@
 ---
 import SectionHead from '../SectionHead.astro';
 import { schichten } from '../../data/site';
+
+// Worauf jede Schicht aufbaut: macht den Stapel auch ohne Bild verständlich.
+const basis: Record<number, string> = { 1: 'Das Fundament', 2: 'Baut auf der Präsenz auf', 3: 'Baut auf den Prozessen auf' };
 ---
 
 <section class="section dark" id="leistungen" aria-labelledby="leistungen-title">
@@ -14,8 +17,14 @@ import { schichten } from '../../data/site';
       {
         [...schichten].reverse().map((schicht) => (
           <li class="stack-layer" style={`--stufe:${schicht.nummer}`}>
-            <span class="stack-num" aria-hidden="true">0{schicht.nummer}</span>
+            <div class="stack-mark" aria-hidden="true">
+              <span class="stack-num">0{schicht.nummer}</span>
+              <span class="stack-icon">
+                {[3, 2, 1].map((n) => <i class:list={{ aktiv: n === schicht.nummer }} />)}
+              </span>
+            </div>
             <div class="stack-head">
+              <p class="stack-basis">Schicht {schicht.nummer} von 3 · {basis[schicht.nummer]}</p>
               <h3>{schicht.titel}</h3>
               <p>{schicht.text}</p>
             </div>
