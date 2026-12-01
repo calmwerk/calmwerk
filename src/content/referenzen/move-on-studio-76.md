@@ -1,5 +1,6 @@
 ---
 title: "MOVE ON Studio 76"
+art: "referenz"
 branche: "Tanzstudios"
 ort: "Karlsruhe"
 order: 1
