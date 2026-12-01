@@ -303,6 +303,7 @@ mark {
 .sc-shot img { width: 100%; height: auto; }
 .sc-info { position: sticky; top: 0; padding: 28px 24px; display: grid; gap: 16px; }
 .sc-info p { color: var(--graphite); }
+.sc-text { display: grid; gap: 12px; }
 .sc-info dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; border-top: 1px solid var(--hair); }
 .sc-info dt, .sc-info dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 14.5px; }
 .sc-info dt { font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--stone); padding-top: 13px; }
