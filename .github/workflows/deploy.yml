@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Das Calmwerk CMS sendet nach jedem Speichern „cms-publish“ (läuft auf main).
+  repository_dispatch:
+    types: [cms-publish]
 
 permissions:
   contents: read
@@ -27,6 +30,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Aktuelle Inhalte aus dem CMS (cms.calmwerk.de, Mandant „Calmwerk“).
+      - run: npm run cms:sync
+        env:
+          CMS_URL: https://cms.calmwerk.de
+          CMS_MANDANT_ID: '2'
       # Liefert Adresse und Basispfad der Pages-Seite (calmwerk.github.io/calmwerk/ oder calmwerk.de).
       - id: pages
         if: github.ref == 'refs/heads/main'
