@@ -5,10 +5,8 @@
  * stehen die Reihen still und lassen sich seitlich scrollen.
  */
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import { eigeneProjekte } from '../data/showcase';
-
-const referenzen = (await getCollection('referenzen', ({ data }) => data.published)).sort((a, b) => a.data.order - b.data.order);
+import { render, type CollectionEntry } from 'astro:content';
+import { eigeneProjekte, kundenreferenzen } from '../lib/referenzen';
 
 interface Eintrag {
   id: string;
@@ -18,32 +16,30 @@ interface Eintrag {
   ort?: string;
   bild: ImageMetadata;
   bildAlt: string;
-  text: string;
+  /** Beschreibung aus dem CMS, als Markdown gerendert (fett, Links). */
+  Text: Awaited<ReturnType<typeof render>>['Content'];
   liste: [string, string][];
 }
 
-const kundenprojekte: Eintrag[] = referenzen.map((r) => ({
-    id: `ref-${r.id}`,
-    art: 'Referenz' as const,
+async function eintrag(r: CollectionEntry<'referenzen'>): Promise<Eintrag> {
+  const eigen = r.data.art === 'eigen';
+  const liste: [string, string | undefined][] = eigen
+    ? [['Technik', r.data.technik]]
+    : [['Umfang', r.data.umfang], ['Fokus', r.data.fokus]];
+  return {
+    id: `${eigen ? 'eigen' : 'ref'}-${r.id}`,
+    art: eigen ? 'Eigenes Projekt' : 'Referenz',
     name: r.data.title,
     branche: r.data.branche,
     ort: r.data.ort,
     bild: r.data.image,
     bildAlt: r.data.imageAlt,
-    text: (r.body ?? '').trim(),
-    liste: [['Umfang', r.data.umfang], ['Fokus', r.data.fokus]] as [string, string][],
-  }));
-const eigene: Eintrag[] = eigeneProjekte.map((e) => ({
-  id: `eigen-${e.id}`,
-  art: 'Eigenes Projekt' as const,
-  name: e.name,
-  branche: e.art,
-  bild: e.bild,
-  bildAlt: e.screenshot ? `Bildschirmfoto von ${e.name}` : `Projektkarte ${e.name}`,
-  text: e.text,
-  liste: [['Technik', e.technik]] as [string, string][],
-}));
-const eintraege: Eintrag[] = [...kundenprojekte, ...eigene];
+    Text: (await render(r)).Content,
+    liste: liste.filter((z): z is [string, string] => Boolean(z[1])),
+  };
+}
+
+const eintraege: Eintrag[] = await Promise.all([...(await kundenreferenzen()), ...(await eigeneProjekte())].map(eintrag));
 // Genug Kopien, damit die Reihe auch auf breiten Bildschirmen lückenlos läuft (eine Kopie ≈ 440 px je Kachel).
 const kopien = Math.max(2, Math.ceil(2400 / (eintraege.length * 440)) + 1);
 ---
@@ -85,7 +81,7 @@ const kopien = Math.max(2, Math.ceil(2400 / (eintraege.length * 440)) + 1);
             <Image src={e.bild} alt={e.bildAlt} widths={[720, 1100, 1440]} sizes="(max-width: 1140px) 94vw, 1100px" loading="lazy" />
           </div>
           <div class="sc-info">
-            <p>{e.text}</p>
+            <div class="sc-text"><e.Text /></div>
             <dl>
               {e.liste.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
             </dl>

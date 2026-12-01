@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import SectionHead from '../SectionHead.astro';
 import MarkedText from '../MarkedText.astro';
 import { startseite } from '../../data/site';
+import { kundenreferenzen } from '../../lib/referenzen';
 
-const referenzen = (await getCollection('referenzen', ({ data }) => data.published)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const referenzen = await kundenreferenzen();
 const projekte = await Promise.all(
   referenzen.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
 );

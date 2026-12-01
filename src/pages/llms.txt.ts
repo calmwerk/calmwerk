@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { betreuung, faq, pakete, schichten, site, zahlungshinweis } from '../data/site';
-import { eigeneProjekte } from '../data/showcase';
+import { eigeneProjekte, kundenreferenzen } from '../lib/referenzen';
 import { absoluteUrl } from '../lib/url';
 import { formatEuro } from '../lib/format';
 
@@ -10,7 +9,8 @@ import { formatEuro } from '../lib/format';
  * Alles kommt aus denselben Daten wie die Website, damit nichts auseinanderläuft.
  */
 export const GET: APIRoute = async () => {
-  const referenzen = (await getCollection('referenzen', ({ data }) => data.published)).sort((a, b) => a.data.order - b.data.order);
+  const referenzen = await kundenreferenzen();
+  const eigene = await eigeneProjekte();
   const { address } = site;
 
   const text = [
@@ -44,7 +44,7 @@ export const GET: APIRoute = async () => {
     '## Referenzen',
     '',
     ...referenzen.map((r) => `- ${r.data.title} (${r.data.branche}, ${r.data.ort}): ${r.data.umfang}. ${r.data.fokus}.`),
-    ...eigeneProjekte.map((e) => `- ${e.name} (eigenes Projekt, ${e.art}): ${e.text}`),
+    ...eigene.map((e) => `- ${e.data.title} (eigenes Projekt, ${e.data.branche}): ${(e.body ?? '').trim()}`),
     '',
     '## Häufige Fragen',
     '',

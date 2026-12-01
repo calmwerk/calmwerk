@@ -6,7 +6,7 @@
 // Besucher haben keinen Kontakt zum CMS-Server.
 //
 // Zuordnung:
-//   Referenzen                       → src/content/referenzen/*.md (+ Bilder in src/assets/referenzen)
+//   Referenzen (Kunden und eigene)   → src/content/referenzen/*.md (+ Bilder in src/assets/referenzen)
 //   Seite „ueber-mich“               → src/content/ueber/philipp-kremer.md (1. Absatz Einleitung, 2. Absatz Text, Fett = Markierung)
 //   Einstellungen                    → src/content/einstellungen/firma.json
 //   Einstellungen → Weitere Daten    → preise.json, startseite.json, Region in firma.json
@@ -114,6 +114,7 @@ for (const r of referenzen) {
   await bildLaden(r.image, join(refBilder, bild));
   const md = `${frontmatter({
     title: r.title,
+    art: r.art === 'eigen' ? 'eigen' : 'referenz',
     branche: r.branche,
     ort: r.ort,
     order: r.order,
@@ -122,6 +123,7 @@ for (const r of referenzen) {
     imageAlt: r.image.alt,
     umfang: r.umfang,
     fokus: r.fokus,
+    technik: r.technik,
   })}\n${markdown(r.text)}\n`;
   await writeFile(join(refOrdner, `${name}.md`), md);
   refDateien.add(`${name}.md`);
