@@ -24,7 +24,7 @@ const referenzen = defineCollection({
     }),
 });
 
-/** „Über mich“ auf der Startseite: eine Datei, im CMS unter „Über mich“. */
+/** „Über mich“ auf der Startseite: eine Datei, im CMS die Seite „Über mich“ (scripts/cms-sync.mjs). */
 const ueber = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/ueber' }),
   schema: ({ image }) =>
