@@ -1,0 +1,51 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { carePlans, packages, paymentNote } from '../../data/site';
+import { formatEuro } from '../../lib/format';
+
+// Three cards for a quick overview, everything else as a list below.
+const [start, business, ...morePackages] = packages;
+const [care, ...moreCare] = carePlans;
+
+const cards = [
+  { label: start!.name, price: start!.price, from: start!.from, billing: 'einmalig', items: start!.contents.split(', '), duration: start!.duration, popular: false },
+  { label: business!.name, price: business!.price, from: business!.from, billing: 'einmalig', items: business!.contents.split(', '), duration: business!.duration, popular: true },
+  { label: `Betreuung · ${care!.name}`, price: care!.price, from: care!.from, billing: 'pro Monat', items: care!.text.replace(/\.$/, '').split(', '), duration: 'monatlich kündbar', popular: false },
+];
+---
+
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <SectionHead label="Preise" titleId="pricing-title">
+      Feste Pakete, feste Preise.
+      <Fragment slot="lede">Sie wissen vorher, was es kostet und wann es fertig ist. Nach dem Erstgespräch erhalten Sie ein Festpreisangebot.</Fragment>
+    </SectionHead>
+
+    <div class="plans">
+      {
+        cards.map((card) => (
+          <article class:list={['plan', { featured: card.popular }]}>
+            {card.popular && <span class="plan-badge mono">Beliebt</span>}
+            <p class="label">{card.label}</p>
+            <p class="plan-price">
+              {card.from && <span class="plan-from">ab</span>}
+              {formatEuro(card.price)}
+            </p>
+            <p class="mono">{card.billing} · {card.duration}</p>
+            <ul>{card.items.map((item) => <li>{item}</li>)}</ul>
+            <a class:list={['btn', { ghost: !card.popular }]} href="#contact">Anfragen</a>
+          </article>
+        ))
+      }
+    </div>
+
+    <details class="more-plans" data-open-wide>
+      <summary class="label">{`Weitere Pakete und Betreuung · ${morePackages.length + moreCare.length}`}</summary>
+      <ul>
+        {morePackages.map((p) => <li><b>{p.name}</b><span>{p.contents}</span><span class="mono">{formatEuro(p.price, p.from)}</span></li>)}
+        {moreCare.map((c) => <li><b>{c.name}</b><span>{c.text}</span><span class="mono">{formatEuro(c.price, c.from)} / Monat</span></li>)}
+      </ul>
+    </details>
+    <p class="note small">{paymentNote}</p>
+  </div>
+</section>

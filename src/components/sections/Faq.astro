@@ -3,10 +3,10 @@ import SectionHead from '../SectionHead.astro';
 import { faq } from '../../data/site';
 ---
 
-<!-- Häufige Fragen: aufklappbar, ohne JavaScript; dieselben Texte stehen als FAQPage in den strukturierten Daten. -->
-<section class="section" id="fragen" aria-labelledby="fragen-title">
+<!-- FAQ: expandable without JavaScript; the same texts are in the structured data as FAQPage. -->
+<section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <SectionHead label="Häufige Fragen" titleId="fragen-title">
+    <SectionHead label="Häufige Fragen" titleId="faq-title">
       Kurz beantwortet.
       <Fragment slot="lede">Was Kunden vor dem ersten Gespräch am häufigsten wissen wollen.</Fragment>
     </SectionHead>
@@ -14,8 +14,8 @@ import { faq } from '../../data/site';
       {
         faq.map((f) => (
           <details>
-            <summary>{f.frage}</summary>
-            <p>{f.antwort}</p>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
           </details>
         ))
       }

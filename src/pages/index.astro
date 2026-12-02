@@ -3,32 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Hero from '../components/sections/Hero.astro';
-import Leistungen from '../components/sections/Leistungen.astro';
-import Preise from '../components/sections/Preise.astro';
-import Ablauf from '../components/sections/Ablauf.astro';
-import Ueber from '../components/sections/Ueber.astro';
-import Kontakt from '../components/sections/Kontakt.astro';
+import Services from '../components/sections/Services.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Process from '../components/sections/Process.astro';
+import About from '../components/sections/About.astro';
+import Contact from '../components/sections/Contact.astro';
 import Faq from '../components/sections/Faq.astro';
 import { site } from '../data/site';
-import { startseiteSchema } from '../lib/schema';
+import { homeSchema } from '../lib/schema';
 ---
 
 <BaseLayout
   title="Calmwerk – Websites, Shops und Automatisierung in Karlsruhe"
   socialTitle={`${site.name} – ${site.claim.replace(/\.$/, '')}`}
   description={site.description}
-  jsonLd={startseiteSchema()}
+  jsonLd={homeSchema()}
 >
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <a class="skip" href="#content">Zum Inhalt springen</a>
   <SiteHeader />
-  <main id="inhalt">
+  <main id="content">
     <Hero />
-    <Preise />
-    <Leistungen />
-    <Ablauf />
-    <Ueber />
+    <Pricing />
+    <Services />
+    <Process />
+    <About />
     <Faq />
-    <Kontakt />
+    <Contact />
   </main>
   <SiteFooter />
 </BaseLayout>

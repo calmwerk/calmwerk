@@ -1,16 +1,16 @@
 /**
- * Pfade und absolute URLs, die zum Veröffentlichungsort passen.
- * Unter calmwerk.de ist der Basispfad „/“, unter calmwerk.github.io/calmwerk/ ist er „/calmwerk/“.
- * Der Workflow setzt beides beim Build (SITE_URL, BASE_PATH); lokal gilt calmwerk.de.
+ * Paths and absolute URLs that match where the site is published.
+ * On calmwerk.de the base path is "/", on calmwerk.github.io/calmwerk/ it is "/calmwerk/".
+ * The workflow sets both at build time (SITE_URL, BASE_PATH); locally calmwerk.de applies.
  */
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-/** Pfad innerhalb der Website, z. B. withBase('impressum.html') → „/calmwerk/impressum.html“. */
+/** Path within the site, e.g. withBase('imprint.html') → "/calmwerk/imprint.html". */
 export function withBase(path = ''): string {
   return BASE + path.replace(/^\//, '');
 }
 
-/** Absolute URL, z. B. für Canonical, Social-Media-Vorschau und strukturierte Daten. */
+/** Absolute URL, e.g. for canonical links, social previews and structured data. */
 export function absoluteUrl(path = ''): string {
   return new URL(withBase(path), import.meta.env.SITE).href;
 }

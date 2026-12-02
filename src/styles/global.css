@@ -1,6 +1,6 @@
-/* Calmwerk — Website
-   Ein kalibriertes Blatt: viel Weißraum, Haarlinien, Maße in Mono.
-   Farben und Schriften aus dem Markenentwurf 0.1. */
+/* Calmwerk — website
+   A calibrated sheet: lots of white space, hairlines, measurements in mono.
+   Colours and fonts from brand draft 0.1. */
 
 @font-face { font-family: "Jost"; src: url("../assets/fonts/jost-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/instrument-sans-var.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
@@ -165,13 +165,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .about .facts { border-top: 1px solid var(--ink); }
 .about .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
 .about .facts span:last-child { font-family: var(--f-mono); font-size: 14px; color: var(--graphite); text-align: right; }
-/* Über mich: Foto | Überschrift und Text | Eckdaten; darunter zweispaltig, auf dem Smartphone untereinander. */
+/* About: photo | heading and text | facts; two columns below, stacked on phones. */
 .about.has-portrait { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); }
 .about-body h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; margin-bottom: 24px; }
 .about .lede { font-size: clamp(17px, 1.6vw, 19px); }
 .portrait { margin: 0; background: var(--ink); }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-/* Schwarz-weiß wie die Marke (Tinte und Papier); gilt auch für Fotos, die im CMS hochgeladen werden. */
+/* Black and white like the brand (ink and paper); also applies to photos uploaded in the CMS. */
 .portrait img, .contact-person img { filter: grayscale(1) contrast(1.06); }
 @media (max-width: 1080px) { .about.has-portrait { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } .about.has-portrait .facts { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .about, .about.has-portrait { grid-template-columns: 1fr; } .portrait { max-width: 320px; } }
@@ -202,11 +202,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .legal p, .legal li { color: var(--graphite); }
 .legal p + p { margin-top: 12px; }
 
-/* Hilfsklassen (ersetzen frühere Inline-Styles) */
+/* Helper classes (replace former inline styles) */
 .mb-label { margin-bottom: 28px; }
 .contact .label { margin-bottom: 24px; }
 .contact .lede { margin-bottom: 28px; }
-/* Kontakt: kleines Foto mit „Sie schreiben direkt mir.“ */
+/* Contact: small photo with "Sie schreiben direkt mir." */
 .contact-person { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; }
 .contact-person img { width: 56px; height: 56px; object-fit: cover; flex: none; }
 .contact-person p { display: grid; gap: 2px; font-size: 15px; line-height: 1.4; }
@@ -218,9 +218,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .legal .label { margin-bottom: 20px; }
 .legal .notfound-text { margin-bottom: 32px; }
 
-/* Schlagwörter: Textmarker wie eine Auswahl mit der Maus (Issue #2).
-   Helle, warme Fläche statt Messing – Messing bleibt laut Markenentwurf Linie, nie Fläche hinter Text.
-   Ruhezustand ist sichtbar; nur mit JavaScript und ohne „Bewegung reduzieren“ läuft die Fläche einmal ein. */
+/* Key phrases: highlighted like a mouse selection (issue #2).
+   A light, warm fill instead of brass: per the brand draft brass stays a line, never a fill behind text.
+   The resting state is visible; only with JavaScript and without "reduce motion" does the fill sweep in once. */
 mark {
   color: inherit;
   background-color: transparent;
@@ -228,7 +228,7 @@ mark {
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 100% 100%;
-  /* Fläche ragt etwas über das Wort hinaus, ohne den Text zu verschieben (Padding = negativer Rand). */
+  /* The fill reaches slightly past the word without moving the text (padding = negative margin). */
   padding: 0.04em 0.16em;
   margin: 0 -0.16em;
   -webkit-box-decoration-break: clone;
@@ -239,14 +239,14 @@ mark {
   .js mark:not(.is-marked) { background-size: 0% 100%; }
 }
 
-/* Textauswahl im Markenton statt Browser-Blau; in dunklen Bereichen helles Messing. */
+/* Text selection in the brand tone instead of browser blue; light brass in dark areas. */
 ::selection { background: var(--mark); color: var(--ink); }
 .section.dark ::selection, .site-footer ::selection { background: var(--brass-soft); color: var(--ink); }
 
-/* ---------- Layout mit Projektübersicht (Staging) ---------- */
+/* ---------- Layout with project showcase ---------- */
 .btn.ghost-light { background: transparent; color: var(--white); border-color: #3A4046; }
 
-/* Hero dunkel, Aussage mittig */
+/* Dark hero, statement centred */
 .hero-dark { background: var(--ink); color: var(--white); padding-block: clamp(64px, 9vw, 120px) clamp(40px, 5vw, 64px); overflow: hidden; }
 .hero-dark ::selection { background: var(--brass-soft); color: var(--ink); }
 .hero-dark .hero-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
@@ -256,7 +256,7 @@ mark {
 .hero-dark .lede { color: #C9CDD1; margin: 0 auto 36px; }
 .hero-dark .ctas { justify-content: center; }
 
-/* Projektübersicht: zwei laufende Reihen */
+/* Project showcase: running row */
 .showcase { margin-top: clamp(48px, 7vw, 88px); display: grid; gap: 20px; }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .track { display: flex; width: max-content; animation: sc-scroll calc(var(--copies, 2) * 22s) linear infinite; }
@@ -276,7 +276,7 @@ mark {
   .tile { scroll-snap-align: start; }
 }
 
-/* Dialog mit ganzer Seite */
+/* Dialog with the full page */
 .sc-dialog { width: min(1100px, 94vw); max-height: 90vh; padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); overflow: hidden; }
 .sc-dialog[open] { display: flex; flex-direction: column; }
 .sc-dialog::backdrop { background: rgba(17,19,22,.72); backdrop-filter: blur(4px); }
@@ -295,13 +295,13 @@ mark {
 .sc-info .btn { justify-self: start; }
 @media (max-width: 760px) { .sc-body { grid-template-columns: 1fr; } .sc-info { position: static; } .sc-dialog { max-height: 92vh; width: 96vw; } }
 
-/* Preise als Karten */
+/* Pricing as cards */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .plan { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; background: var(--white); border: 1px solid var(--hair); border-radius: 12px; min-width: 0; }
 .plan.featured { border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
 .plan-badge { position: absolute; top: -11px; left: 24px; background: var(--brass); color: var(--ink); padding: 4px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .plan-price { font-size: clamp(36px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em; font-weight: 500; display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
-.plan-ab { font-size: 18px; color: var(--stone); letter-spacing: 0; }
+.plan-from { font-size: 18px; color: var(--stone); letter-spacing: 0; }
 .plan ul { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 0; flex: 1; align-content: start; }
 .plan li { padding: 10px 0; border-top: 1px solid var(--hair); font-size: 15px; color: var(--graphite); }
 .plan .btn { justify-content: center; }
@@ -314,7 +314,7 @@ mark {
 .more-plans .mono { color: var(--ink); white-space: nowrap; }
 @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .more-plans li { grid-template-columns: 1fr auto; } .more-plans li span:not(.mono) { grid-column: 1 / -1; grid-row: 2; } }
 
-/* Über mich: großes Foto links */
+/* About: large photo on the left */
 .about-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 .about-split.no-portrait { grid-template-columns: 1fr; }
 .about-split .portrait { border-radius: 12px; overflow: hidden; position: sticky; top: 100px; }
@@ -329,7 +329,7 @@ mark {
 .about-split .facts span:last-child { font-size: 15px; color: var(--graphite); text-align: right; }
 @media (max-width: 860px) { .about-split { grid-template-columns: 1fr; } .about-split .portrait { position: static; max-width: 420px; } .stats { grid-template-columns: 1fr 1fr 1fr; gap: 12px; } }
 
-/* Kontakt mittig */
+/* Contact centred */
 .contact-center .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
 .contact-center h2 { font-size: clamp(38px, 6vw, 76px); max-width: 16ch; }
 .contact-center .lede { margin: 0 auto 32px; }
@@ -337,9 +337,9 @@ mark {
 .contact-mail { margin-top: 22px; color: #C9CDD1; font-size: 15px; }
 .contact-center .contact-person { margin: 40px 0 0; text-align: left; }
 
-/* ---------- Bewegung: ruhig und präzise ----------
-   Eine Kurve für alles, was erscheint (schnell los, weich aus). Hover füllt Buttons von links,
-   Klick drückt sie leicht ein. Mit „Bewegung reduzieren“ greift die globale Regel oben: sofort, ohne Übergang. */
+/* ---------- Motion: calm and precise ----------
+   One curve for everything that appears (fast start, soft end). Hover fills buttons from the left,
+   a click presses them in slightly. With "reduce motion" the global rule above applies: instant, no transition. */
 :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); }
 
 .btn { position: relative; isolation: isolate; overflow: hidden; border-radius: 999px;
@@ -351,7 +351,7 @@ mark {
 .btn .arrow { display: inline-block; transition: transform .35s var(--ease-out); }
 .btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(4px); }
 
-/* Varianten: Füllung passend zum Grund */
+/* Variants: fill matching the background */
 .btn.ghost::before { background: var(--ink); }
 .btn.ghost:hover, .btn.ghost:focus-visible { color: var(--white); }
 .btn.light::before { background: var(--mark); }
@@ -359,7 +359,7 @@ mark {
 .btn.ghost-light::before { background: var(--white); }
 .btn.ghost-light:hover, .btn.ghost-light:focus-visible { color: var(--ink); border-color: var(--white); }
 
-/* Kleine Knöpfe mit Rahmen bekommen dieselbe Füllung */
+/* Small outlined buttons get the same fill */
 .menu-toggle, .sc-close { position: relative; isolation: isolate; overflow: hidden; border-radius: 999px;
   transition: color .35s var(--ease-out), transform .18s var(--ease-out); }
 .menu-toggle::before, .sc-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
@@ -368,7 +368,7 @@ mark {
 .menu-toggle:hover::before, .sc-close:hover::before, .sc-close:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
 .menu-toggle:active, .sc-close:active { transform: scale(0.96); }
 
-/* Navigation: Messing-Linie wächst von links */
+/* Navigation: brass line grows from the left */
 .nav a:not(.btn) { position: relative; transition: color .25s var(--ease-out); }
 .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--brass);
   transform: scaleX(0); transform-origin: right center; transition: transform .4s var(--ease-in-out); }
@@ -376,14 +376,14 @@ mark {
 .nav a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left center; }
 @media (max-width: 900px) { .nav li a::after { display: none; } }
 
-/* Karten und Kacheln: leicht anheben statt springen */
+/* Cards and tiles: lift slightly instead of jumping */
 .plan { transition: transform .45s var(--ease-out), border-color .3s var(--ease-out), box-shadow .45s var(--ease-out); }
 .plan:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 18px 40px -24px rgba(17, 19, 22, .35); }
 .tile { transition: transform .5s var(--ease-out), border-color .3s var(--ease-out); }
 .tile img { transition: transform .8s var(--ease-out); }
 .tile:hover img, .tile:focus-visible img { transform: scale(1.03); }
 
-/* Dialog blendet weich ein */
+/* Dialog fades in softly */
 @media (prefers-reduced-motion: no-preference) {
   .sc-dialog[open] { animation: sc-in .45s var(--ease-out); }
   .sc-dialog[open]::backdrop { animation: sc-fade .35s var(--ease-out); }
@@ -391,7 +391,7 @@ mark {
   @keyframes sc-fade { from { opacity: 0; } }
 }
 
-/* Touch-Geräte: kein „klebender“ Hover nach dem Tippen */
+/* Touch devices: no "sticky" hover after tapping */
 @media (hover: none) {
   .btn:hover::before, .sc-close:hover::before, .menu-toggle:hover::before { transform: scaleX(0); }
   .btn.ghost:hover { color: var(--ink); } .btn.ghost-light:hover { color: var(--white); }
@@ -399,7 +399,7 @@ mark {
   .btn:active::before { transform: scaleX(1); transform-origin: left center; transition-duration: .2s; }
 }
 
-/* Häufige Fragen */
+/* FAQ */
 .faq { border-top: 1px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--hair); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
@@ -416,8 +416,7 @@ mark {
   @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
 }
 
-/* Rhythmus der Abschnitte: dunkel und hell im Wechsel (Einstieg, Preise, Leistungen, Ablauf, Über mich, Fragen, Kontakt).
-   „Über mich“ ist dunkel, damit Ablauf, Über mich und Fragen nicht zu einer Fläche verschmelzen. */
+/* Dark section variants (used by sections with class .dark). */
 .section.dark .about-text { color: #C9CDD1; }
 .section.dark .stats div { border-top-color: #3A4046; }
 .section.dark .stats span { color: var(--stone-light); }
@@ -426,13 +425,13 @@ mark {
 .section.dark .about-split .facts span:first-child { color: var(--stone-light); }
 .section.dark .about-split .facts span:last-child { color: #E3E5E7; }
 .section.dark .about-split .portrait { background: #1A1D21; }
-/* Markierung auf dunklem Grund: leiser Messington statt beiger Fläche */
+/* Highlight on dark ground: quiet brass tone instead of a beige fill */
 .section.dark mark { color: var(--white); background-image: linear-gradient(rgba(201, 180, 143, .26), rgba(201, 180, 143, .26)); }
 .section.dark ::selection { background: var(--brass-soft); color: var(--ink); }
 
-/* ---------- Art Direction, Dezember 2026 ---------- */
+/* ---------- Art direction, December 2026 ---------- */
 
-/* Kopfzeile: über dem dunklen Einstieg dunkel mit hellem Logo, danach hell (main.ts setzt .on-dark). */
+/* Header: dark with the light logo above the dark hero, light afterwards (main.ts sets .on-dark). */
 .brand .logo-dark { display: none; }
 .site-header { transition: border-color .2s ease, background-color .35s var(--ease-out); }
 .site-header.on-dark { background: var(--ink); border-bottom-color: transparent; }
@@ -449,24 +448,24 @@ body:has(.site-header.on-dark)::before { background: var(--ink); }
   .site-header.on-dark .nav .btn::before { background: var(--mark); }
 }
 
-/* Hero-Label bricht nur zwischen den Paaren um */
+/* Hero label only wraps between the pairs */
 .hero-label span { display: inline-block; }
 
-/* Über mich auf hellem Weiß statt dunkel: nur Einstieg und Kontakt bleiben dunkel, Leistungen ist der eine Akzent. */
+/* About on light white instead of dark: only hero and contact stay dark, services is the one accent. */
 .section-white { background: var(--white); }
 
-/* Hinweise in der Textschrift */
+/* Notes in the text font */
 .small { font-size: 14px; color: var(--stone); }
 .section.dark .small, .hero-dark .small { color: var(--stone-light); }
 
-/* Leistungen: drei Schichten übereinander, das Fundament unten am breitesten */
+/* Services: three layers stacked, the foundation at the bottom is the widest */
 .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .stack-layer {
   display: grid; grid-template-columns: 88px minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px 40px; align-items: start;
   padding: clamp(24px, 3vw, 36px) clamp(22px, 3vw, 40px);
-  margin-inline: calc((var(--stufe) - 1) * clamp(0px, 3vw, 44px));
+  margin-inline: calc((var(--level) - 1) * clamp(0px, 3vw, 44px));
   border: 1px solid #2E3339; border-radius: 16px;
-  background: color-mix(in srgb, var(--white) calc((4 - var(--stufe)) * 2.5%), var(--ink));
+  background: color-mix(in srgb, var(--white) calc((4 - var(--level)) * 2.5%), var(--ink));
 }
 .stack-num { font-size: clamp(40px, 4.4vw, 60px); line-height: .9; letter-spacing: -0.04em; color: var(--brass-soft); }
 .stack-head h3 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 10px; }
@@ -474,27 +473,27 @@ body:has(.site-header.on-dark)::before { background: var(--ink); }
 .stack-layer ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
 .stack-layer li { padding: 10px 0; border-top: 1px solid #2E3339; font-size: 15px; color: #E3E5E7; }
 @media (max-width: 900px) {
-  .stack-layer { grid-template-columns: 1fr; margin-inline: calc((var(--stufe) - 1) * 10px); }
+  .stack-layer { grid-template-columns: 1fr; margin-inline: calc((var(--level) - 1) * 10px); }
   .stack-num { font-size: 36px; }
   .stack-layer ul { grid-template-columns: 1fr; }
 }
 
-/* Weitere Pakete: aufklappbar, auf großen Bildschirmen offen */
+/* More packages: collapsible, open on large screens */
 .more-plans summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0 14px; }
 .more-plans summary::-webkit-details-marker { display: none; }
 .more-plans summary::after { content: "+"; font-size: 18px; color: var(--ink); transition: transform .3s var(--ease-out); }
 .more-plans[open] summary::after { transform: rotate(45deg); }
 .more-plans:not([open]) summary { border-bottom: 1px solid var(--ink); }
 
-/* Stapel-Symbol: drei Lagen, die eigene in Messing. Zeigt die Schicht auch auf kleinen Bildschirmen. */
+/* Stack icon: three layers, the current one in brass. Shows the layer on small screens too. */
 .stack-mark { display: grid; gap: 14px; align-content: start; }
 .stack-icon { display: grid; gap: 4px; width: 44px; justify-items: center; }
 .stack-icon i { display: block; height: 6px; border-radius: 2px; background: #3A4046; }
 .stack-icon i:nth-child(1) { width: 50%; }
 .stack-icon i:nth-child(2) { width: 75%; }
 .stack-icon i:nth-child(3) { width: 100%; }
-.stack-icon i.aktiv { background: var(--brass-soft); }
-.stack-basis { font-size: 13px !important; color: var(--brass-soft) !important; margin-bottom: 6px; letter-spacing: .01em; }
+.stack-icon i.active { background: var(--brass-soft); }
+.stack-base { font-size: 13px !important; color: var(--brass-soft) !important; margin-bottom: 6px; letter-spacing: .01em; }
 @media (max-width: 900px) {
   .stack-mark { grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
   .stack-icon { width: 52px; }

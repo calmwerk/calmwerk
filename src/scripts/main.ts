@@ -1,4 +1,4 @@
-// Calmwerk — kleine Helfer: Menü auf dem Smartphone, Kopfzeile beim Scrollen, E-Mail kopieren, Jahr im Footer.
+// Calmwerk — small helpers: phone menu, header on scroll, copy e-mail, year in the footer.
 
 function initMenu(): void {
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -27,11 +27,11 @@ function initMenu(): void {
 function initHeader(): void {
   const header = document.querySelector('.site-header');
   if (!header) return;
-  // Über dem dunklen Einstieg wird die Kopfzeile dunkel, danach wieder hell.
-  const dunkel = document.querySelector<HTMLElement>('.hero-dark');
+  // Above the dark hero the header turns dark, afterwards light again.
+  const darkHero = document.querySelector<HTMLElement>('.hero-dark');
   const onScroll = (): void => {
     header.classList.toggle('scrolled', window.scrollY > 8);
-    if (dunkel) header.classList.toggle('on-dark', dunkel.getBoundingClientRect().bottom > header.getBoundingClientRect().height);
+    if (darkHero) header.classList.toggle('on-dark', darkHero.getBoundingClientRect().bottom > header.getBoundingClientRect().height);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -66,7 +66,7 @@ function initYear(): void {
   });
 }
 
-/** Schlagwörter (<mark>) einmal einlaufen lassen, sobald sie zu sehen sind. */
+/** Let key phrases (<mark>) sweep in once as soon as they are visible. */
 function initMarks(): void {
   const marks = document.querySelectorAll('mark');
   if (marks.length === 0) return;
@@ -87,7 +87,7 @@ function initMarks(): void {
   marks.forEach((mark) => observer.observe(mark));
 }
 
-/** Projektübersicht: Kachel öffnet den passenden Dialog; Schließen-Knopf, Klick daneben und Esc schließen ihn. */
+/** Project showcase: a tile opens its dialog; the close button, a click outside and Esc close it. */
 function initShowcase(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((tile) => {
     tile.addEventListener('click', () => {
@@ -105,25 +105,36 @@ function initShowcase(): void {
   });
 }
 
-/** E-Mail-Adressen zusammensetzen (siehe Email.astro): Text, mailto-Link und Kopier-Knöpfe. */
+/** Assemble e-mail addresses (see Email.astro): text, mailto link and copy buttons. */
 function initMail(): void {
   const decode = (value: string): string => [...atob(value)].reverse().join('');
-  let adresse = '';
+  let address = '';
   document.querySelectorAll<HTMLAnchorElement>('a[data-m]').forEach((link) => {
-    adresse = decode(link.dataset.m ?? '');
-    if (link.dataset.keep === undefined) link.textContent = adresse;
-    const betreff = link.dataset.subject ? `?subject=${encodeURIComponent(link.dataset.subject)}` : '';
-    link.href = `mailto:${adresse}${betreff}`;
+    address = decode(link.dataset.m ?? '');
+    if (link.dataset.keep === undefined) link.textContent = address;
+    const subject = link.dataset.subject ? `?subject=${encodeURIComponent(link.dataset.subject)}` : '';
+    link.href = `mailto:${address}${subject}`;
   });
   document.querySelectorAll<HTMLButtonElement>('[data-copy-m]').forEach((button) => {
-    button.dataset.copy = adresse;
+    button.dataset.copy = address;
   });
 }
 
+/** Former German anchors (#kontakt …) still lead to the right section, e.g. from old links or bookmarks. */
+function redirectLegacyAnchors(): void {
+  const legacy: Record<string, string> = {
+    kontakt: 'contact', preise: 'pricing', leistungen: 'services', ablauf: 'process',
+    ueber: 'about', fragen: 'faq', referenzen: 'references', inhalt: 'content',
+  };
+  const target = legacy[location.hash.slice(1)];
+  if (target) location.replace(`#${target}`);
+}
+
+redirectLegacyAnchors();
 initMail();
 initMenu();
 initHeader();
-// „Weitere Pakete“: auf großen Bildschirmen offen, auf dem Smartphone zugeklappt.
+// "More packages": open on large screens, collapsed on phones.
 document.querySelectorAll<HTMLDetailsElement>('details[data-open-wide]').forEach((d) => {
   d.open = window.matchMedia('(min-width: 901px)').matches;
 });

@@ -3,7 +3,7 @@ import { withBase } from '../lib/url';
 import { navigation } from '../data/site';
 
 interface Props {
-  /** 'home' zeigt die Hauptnavigation, 'simple' nur Logo und Link zur Startseite. */
+  /** 'home' shows the main navigation, 'simple' only the logo and a link to the homepage. */
   variant?: 'home' | 'simple';
 }
 
@@ -15,7 +15,7 @@ const home = variant === 'home';
   <div class="wrap">
     <a class="brand" href={home ? '#top' : withBase()} aria-label="Calmwerk, zur Startseite">
       <img class="logo-light" src={withBase('assets/img/logo.svg')} alt="Calmwerk" width="172" height="18" />
-      <img class="logo-dark" src={withBase('assets/img/logo-negativ.svg')} alt="" width="172" height="18" />
+      <img class="logo-dark" src={withBase('assets/img/logo-inverse.svg')} alt="" width="172" height="18" />
     </a>
     {
       home ? (
@@ -27,7 +27,7 @@ const home = variant === 'home';
                 <li><a href={item.href}>{item.label}</a></li>
               ))}
             </ul>
-            <a class="btn" href="#kontakt">Erstgespräch</a>
+            <a class="btn" href="#contact">Erstgespräch</a>
           </nav>
         </>
       ) : (

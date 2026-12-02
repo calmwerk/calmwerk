@@ -1,44 +1,104 @@
-// Holt die Inhalte der Website aus dem Calmwerk CMS (Payload) und schreibt sie nach src/content und src/assets.
-// Läuft im Deploy-Workflow vor dem Build; lokal bei Bedarf mit `npm run cms:sync`.
+// Fetches the website content from the Calmwerk CMS (Payload) and writes it to src/content and src/assets.
+// Runs in the deploy workflow before the build; locally with `npm run cms:sync` when needed.
 //
-// Die Dateien im Repository sind der letzte Stand und reichen für `npm run dev` ohne CMS.
-// Die Website lädt nichts live vom CMS: Bilder werden hier heruntergeladen und von Astro optimiert,
-// Besucher haben keinen Kontakt zum CMS-Server.
+// The files in the repository are the last synced state and are enough for `npm run dev` without the CMS.
+// The website loads nothing live from the CMS: images are downloaded here and optimised by Astro,
+// visitors never contact the CMS server.
 //
-// Zuordnung:
-//   Referenzen (Kunden und eigene)   → src/content/referenzen/*.md (+ Bilder in src/assets/referenzen)
-//   Seite „ueber-mich“               → src/content/ueber/philipp-kremer.md (1. Absatz Einleitung, 2. Absatz Text, Fett = Markierung)
-//   Einstellungen                    → src/content/einstellungen/firma.json
-//   Einstellungen → Weitere Daten    → preise.json, startseite.json, Region in firma.json
+// Mapping:
+//   References (clients and own)   → src/content/references/*.md (+ images in src/assets/references)
+//   Page "ueber-mich"              → src/content/about/philipp-kremer.md (1st paragraph intro, 2nd text, bold = highlight)
+//   Settings                       → src/content/settings/company.json
+//   Settings → additional data     → src/content/settings/pricing.json, region in company.json
+//
+// The CMS still uses German collection and field names. They are translated in the "CMS fields" section
+// below and nowhere else.
 
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const CMS = (process.env.CMS_URL || 'https://cms.calmwerk.de').replace(/\/$/, '');
-/** ID des Mandanten „Calmwerk“ im CMS (steht in der Adresszeile des Mandanten). */
-const MANDANT = process.env.CMS_MANDANT_ID || '2';
+/** ID of the tenant "Calmwerk" in the CMS (shown in the tenant's address bar). */
+const TENANT = process.env.CMS_TENANT_ID || '2';
 
 const root = process.cwd();
 const content = join(root, 'src', 'content');
 const assets = join(root, 'src', 'assets');
 
-async function api(pfad, params) {
-  const url = `${CMS}/api/${pfad}?${new URLSearchParams({ 'where[mandant][equals]': MANDANT, depth: '1', limit: '100', ...params })}`;
+// ---------- CMS fields (German names in the CMS) ----------
+const CMS_TENANT_FIELD = 'mandant';
+const CMS_REFERENCES = 'referenzen';
+const CMS_PAGES = 'seiten';
+const CMS_SETTINGS = 'einstellungen';
+const CMS_ABOUT_SLUG = 'ueber-mich';
+
+const reference = (r) => ({
+  title: r.title,
+  kind: r.art === 'eigen' ? 'own' : 'client',
+  industry: r.branche,
+  location: r.ort,
+  order: r.order,
+  published: r.published !== false,
+  scope: r.umfang,
+  focus: r.fokus,
+  tech: r.technik,
+  image: r.image,
+  text: r.text,
+});
+
+const aboutPage = (p) => ({ body: p.inhalt, image: p.bild });
+
+const company = (s, extra) => ({
+  email: s.email,
+  phone: s.telefon,
+  street: s.strasse,
+  postalCode: s.plz,
+  city: s.ort,
+  region: extra.region,
+});
+
+// Additional data is free JSON in the CMS; German keys are translated, English keys are taken as they are.
+const pick = (o, en, de) => o[en] ?? o[de];
+const pricing = (extra) => {
+  const p = pick(extra, 'pricing', 'preise');
+  if (!p) throw new Error('Settings → additional data needs "preise" (pricing)');
+  return {
+    packages: pick(p, 'packages', 'pakete').map((x) => ({
+      name: x.name,
+      contents: pick(x, 'contents', 'inhalt'),
+      duration: pick(x, 'duration', 'dauer'),
+      price: pick(x, 'price', 'preis'),
+      from: pick(x, 'from', 'ab'),
+    })),
+    care: pick(p, 'care', 'betreuung').map((x) => ({
+      name: x.name,
+      price: pick(x, 'price', 'preis'),
+      from: pick(x, 'from', 'ab'),
+      text: x.text,
+    })),
+    note: pick(p, 'note', 'hinweis'),
+  };
+};
+// ---------- end of CMS fields ----------
+
+async function api(collection, params) {
+  const query = new URLSearchParams({ [`where[${CMS_TENANT_FIELD}][equals]`]: TENANT, depth: '1', limit: '100', ...params });
+  const url = `${CMS}/api/${collection}?${query}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`CMS antwortet mit HTTP ${res.status} auf ${url}`);
+  if (!res.ok) throw new Error(`CMS responded with HTTP ${res.status} to ${url}`);
   return (await res.json()).docs;
 }
 
-async function bildLaden(medium, ziel) {
-  if (!medium?.url) throw new Error('Bild fehlt im CMS');
-  const url = new URL(medium.url, CMS);
-  if (url.origin !== new URL(CMS).origin) throw new Error(`Bild von fremdem Server abgelehnt: ${url}`);
+async function downloadImage(media, target) {
+  if (!media?.url) throw new Error('Image missing in the CMS');
+  const url = new URL(media.url, CMS);
+  if (url.origin !== new URL(CMS).origin) throw new Error(`Image from a foreign server rejected: ${url}`);
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Bild ${url} nicht geladen: HTTP ${res.status}`);
-  await writeFile(ziel, Buffer.from(await res.arrayBuffer()));
+  if (!res.ok) throw new Error(`Image ${url} not loaded: HTTP ${res.status}`);
+  await writeFile(target, Buffer.from(await res.arrayBuffer()));
 }
 
-/** Dateiname aus einem Titel: „JD Cosmetics · TIMEOUT“ → „jd-cosmetics-timeout“. */
+/** File name from a title: "JD Cosmetics · TIMEOUT" → "jd-cosmetics-timeout". */
 const slug = (s) =>
   s
     .toLowerCase()
@@ -47,35 +107,35 @@ const slug = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-const endung = (medium) => (extname(medium?.filename || '') || '.jpg').toLowerCase();
+const extension = (media) => (extname(media?.filename || '') || '.jpg').toLowerCase();
 
-/** YAML-Wert sicher schreiben (JSON-Strings sind gültiges YAML). */
+/** Write a YAML value safely (JSON strings are valid YAML). */
 const yaml = (v) => (typeof v === 'string' ? JSON.stringify(v) : String(v));
-const frontmatter = (daten) =>
-  `---\n${Object.entries(daten)
+const frontmatter = (data) =>
+  `---\n${Object.entries(data)
     .filter(([, v]) => v !== undefined && v !== null && v !== '')
     .map(([k, v]) => `${k}: ${yaml(v)}`)
     .join('\n')}\n---\n`;
 
-// Lexical (Rich Text in Payload) → Markdown bzw. Klartext
-const FETT = 1;
-const KURSIV = 2;
-function inline(knoten, markdown = true) {
-  return (knoten ?? [])
-    .map((k) => {
-      if (k.type === 'text') {
-        if (!markdown) return k.text;
-        let t = k.text.replace(/([*_`\[\]])/g, '\\$1');
-        if (k.format & FETT) t = `**${t}**`;
-        if (k.format & KURSIV) t = `_${t}_`;
+// Lexical (rich text in Payload) → Markdown or plain text
+const BOLD = 1;
+const ITALIC = 2;
+function inline(nodes, markdown = true) {
+  return (nodes ?? [])
+    .map((n) => {
+      if (n.type === 'text') {
+        if (!markdown) return n.text;
+        let t = n.text.replace(/([*_`\[\]])/g, '\\$1');
+        if (n.format & BOLD) t = `**${t}**`;
+        if (n.format & ITALIC) t = `_${t}_`;
         return t;
       }
-      if (k.type === 'linebreak') return markdown ? '  \n' : ' ';
-      if (k.type === 'link' || k.type === 'autolink') {
-        const text = inline(k.children, markdown);
-        return markdown && k.fields?.url ? `[${text}](${k.fields.url})` : text;
+      if (n.type === 'linebreak') return markdown ? '  \n' : ' ';
+      if (n.type === 'link' || n.type === 'autolink') {
+        const text = inline(n.children, markdown);
+        return markdown && n.fields?.url ? `[${text}](${n.fields.url})` : text;
       }
-      return inline(k.children, markdown);
+      return inline(n.children, markdown);
     })
     .join('');
 }
@@ -92,81 +152,77 @@ function markdown(richText) {
     .filter((s) => s.trim())
     .join('\n\n');
 }
-const absaetze = (richText) => (richText?.root?.children ?? []).filter((b) => b.type === 'paragraph' && inline(b.children, false).trim());
-const fettText = (absatz) => (absatz?.children ?? []).filter((k) => k.type === 'text' && k.format & FETT).map((k) => k.text).join('');
+const paragraphs = (richText) => (richText?.root?.children ?? []).filter((b) => b.type === 'paragraph' && inline(b.children, false).trim());
+const boldText = (paragraph) => (paragraph?.children ?? []).filter((n) => n.type === 'text' && n.format & BOLD).map((n) => n.text).join('');
 
-async function leeren(ordner, behalten) {
-  await mkdir(ordner, { recursive: true });
-  for (const datei of await readdir(ordner)) {
-    if (!behalten.has(datei)) await rm(join(ordner, datei));
+async function clearExcept(folder, keep) {
+  await mkdir(folder, { recursive: true });
+  for (const file of await readdir(folder)) {
+    if (!keep.has(file)) await rm(join(folder, file));
   }
 }
 
-// Referenzen
-const referenzen = await api('referenzen', { sort: 'order' });
-const refOrdner = join(content, 'referenzen');
-const refBilder = join(assets, 'referenzen');
-const refDateien = new Set();
-const refBildDateien = new Set();
-for (const r of referenzen) {
+// References
+const references = (await api(CMS_REFERENCES, { sort: 'order' })).map(reference);
+const refFolder = join(content, 'references');
+const refImages = join(assets, 'references');
+const refFiles = new Set();
+const refImageFiles = new Set();
+for (const r of references) {
   const name = slug(r.title);
-  const bild = `${name}${endung(r.image)}`;
-  await bildLaden(r.image, join(refBilder, bild));
+  const image = `${name}${extension(r.image)}`;
+  await downloadImage(r.image, join(refImages, image));
   const md = `${frontmatter({
     title: r.title,
-    art: r.art === 'eigen' ? 'eigen' : 'referenz',
-    branche: r.branche,
-    ort: r.ort,
+    kind: r.kind,
+    industry: r.industry,
+    location: r.location,
     order: r.order,
-    published: r.published !== false,
-    image: `../../assets/referenzen/${bild}`,
+    published: r.published,
+    image: `../../assets/references/${image}`,
     imageAlt: r.image.alt,
-    umfang: r.umfang,
-    fokus: r.fokus,
-    technik: r.technik,
+    scope: r.scope,
+    focus: r.focus,
+    tech: r.tech,
   })}\n${markdown(r.text)}\n`;
-  await writeFile(join(refOrdner, `${name}.md`), md);
-  refDateien.add(`${name}.md`);
-  refBildDateien.add(bild);
+  await writeFile(join(refFolder, `${name}.md`), md);
+  refFiles.add(`${name}.md`);
+  refImageFiles.add(image);
 }
-// Im CMS gelöschte Referenzen auch hier entfernen.
-await leeren(refOrdner, refDateien);
-await leeren(refBilder, refBildDateien);
+// Remove references here that were deleted in the CMS.
+await clearExcept(refFolder, refFiles);
+await clearExcept(refImages, refImageFiles);
 
-// Über mich
-const [ueber] = await api('seiten', { 'where[slug][equals]': 'ueber-mich' });
-if (!ueber) throw new Error('Seite „ueber-mich“ fehlt im CMS (Mandant ' + MANDANT + ')');
-const [einleitung, text] = absaetze(ueber.inhalt);
-if (!einleitung || !text) throw new Error('„Über mich“ braucht zwei Absätze: Einleitung und Text');
-let foto;
-if (ueber.bild) {
-  foto = `philipp-kremer${endung(ueber.bild)}`;
-  await leeren(join(assets, 'ueber'), new Set());
-  await bildLaden(ueber.bild, join(assets, 'ueber', foto));
+// About me
+const [aboutDoc] = await api(CMS_PAGES, { 'where[slug][equals]': CMS_ABOUT_SLUG });
+if (!aboutDoc) throw new Error(`Page "${CMS_ABOUT_SLUG}" is missing in the CMS (tenant ${TENANT})`);
+const about = aboutPage(aboutDoc);
+const [intro, text] = paragraphs(about.body);
+if (!intro || !text) throw new Error('"Über mich" needs two paragraphs: intro and text');
+let photo;
+if (about.image) {
+  photo = `philipp-kremer${extension(about.image)}`;
+  await clearExcept(join(assets, 'about'), new Set());
+  await downloadImage(about.image, join(assets, 'about', photo));
 }
 await writeFile(
-  join(content, 'ueber', 'philipp-kremer.md'),
+  join(content, 'about', 'philipp-kremer.md'),
   frontmatter({
-    foto: foto && `../../assets/ueber/${foto}`,
-    fotoAlt: ueber.bild?.alt ?? '',
-    einleitung: inline(einleitung.children, false).trim(),
+    photo: photo && `../../assets/about/${photo}`,
+    photoAlt: about.image?.alt ?? '',
+    intro: inline(intro.children, false).trim(),
     text: inline(text.children, false).trim(),
-    markierung: fettText(text),
+    highlight: boldText(text),
   }),
 );
 
-// Einstellungen
-const [einst] = await api('einstellungen', { depth: '0' });
-if (!einst) throw new Error('Einstellungen fehlen im CMS (Mandant ' + MANDANT + ')');
-const zusatz = einst.zusatz ?? {};
-const json = (daten) => `${JSON.stringify(daten, null, 2)}\n`;
-const einstOrdner = join(content, 'einstellungen');
-await writeFile(
-  join(einstOrdner, 'firma.json'),
-  json({ email: einst.email, telefon: einst.telefon, strasse: einst.strasse, plz: einst.plz, ort: einst.ort, region: zusatz.region }),
-);
-if (!zusatz.preise || !zusatz.startseite) throw new Error('„Weitere Daten“ in den Einstellungen braucht preise und startseite');
-await writeFile(join(einstOrdner, 'preise.json'), json(zusatz.preise));
-await writeFile(join(einstOrdner, 'startseite.json'), json(zusatz.startseite));
+// Settings
+const [settings] = await api(CMS_SETTINGS, { depth: '0' });
+if (!settings) throw new Error(`Settings are missing in the CMS (tenant ${TENANT})`);
+const extra = settings.zusatz ?? {};
+const json = (data) => `${JSON.stringify(data, null, 2)}\n`;
+const settingsFolder = join(content, 'settings');
+await writeFile(join(settingsFolder, 'company.json'), json(company(settings, extra)));
+await writeFile(join(settingsFolder, 'pricing.json'), json(pricing(extra)));
 
-console.log(`CMS-Inhalte übernommen: ${referenzen.length} Referenzen, Über mich, Einstellungen (${CMS}, Mandant ${MANDANT})`);
+console.log(`CMS content synced: ${references.length} references, about me, settings (${CMS}, tenant ${TENANT})`);

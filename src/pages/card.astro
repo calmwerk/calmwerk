@@ -1,0 +1,118 @@
+---
+/**
+ * Digital business card: calmwerk.de/card (the old address /karte redirects here, it is on printed cards).
+ * Built for phones: to show (let someone scan the QR code), share as a link and "save contact".
+ * Not in the navigation, not in search engines.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { absoluteUrl, withBase } from '../lib/url';
+import Email from '../components/Email.astro';
+import { scriptJson } from '../lib/json';
+
+const role = 'Websites · Shops · Automatisierung';
+const website = absoluteUrl();
+const domain = new URL(website).host;
+const cardUrl = absoluteUrl('card');
+
+const [firstName, ...lastName] = site.founder.name.split(' ');
+const esc = (v: string) => v.replace(/[\;,]/g, (c) => `\\${c}`);
+// vCard 3.0, only turned into a file when "Kontakt speichern" is tapped.
+const vcard = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  `N:${esc(lastName.join(' '))};${esc(firstName)};;;`,
+  `FN:${esc(site.founder.name)}`,
+  `ORG:${esc(site.name)}`,
+  `TITLE:${esc(role)}`,
+  `EMAIL;TYPE=INTERNET,WORK:${site.email}`,
+  `TEL;TYPE=CELL,VOICE:${site.phoneE164}`,
+  `URL:${website}`,
+  `ADR;TYPE=WORK:;;${esc(site.address.street)};${esc(site.address.locality)};${esc(site.address.region)};${site.address.postalCode};Deutschland`,
+  'END:VCARD',
+  '',
+].join('\r\n');
+---
+
+<BaseLayout title={`${site.founder.name} – ${site.name}`} description={`Digitale Visitenkarte von ${site.founder.name}, ${site.name}.`} noindex manifest="card.webmanifest" appTitle="Visitenkarte">
+  <main class="bc">
+    <section class="bc-card" aria-label="Visitenkarte">
+      <div class="bc-front">
+        <img src={withBase('assets/img/logo-inverse.svg')} alt="Calmwerk" class="bc-logo" width="230" height="24" />
+        <span class="bc-rule" aria-hidden="true"></span>
+      </div>
+      <div class="bc-back">
+        <h1>{site.founder.name}</h1>
+        <p class="bc-role">{role}</p>
+        <p class="bc-meta">
+          <Email /><br />
+          <a href={`tel:${site.phoneE164}`}>{site.phone}</a><br />
+          <a href={website}>{domain}</a> · {site.address.locality}
+        </p>
+      </div>
+    </section>
+
+    <nav class="bc-actions" aria-label="Kontakt">
+      <button type="button" class="btn bc-save" id="bc-save" hidden>Kontakt speichern</button>
+      <a class="bc-btn" href={`tel:${site.phoneE164}`}>Anrufen</a>
+      <Email class="bc-btn">E-Mail</Email>
+      <a class="bc-btn" href={website}>Website</a>
+      <button type="button" class="bc-btn" id="bc-share" hidden>Teilen</button>
+    </nav>
+
+    <figure class="bc-qr">
+      <img src={withBase('assets/img/card-qr.svg')} alt={`QR-Code zu ${cardUrl.replace(/^https?:\/\//, '')}`} width="180" height="180" />
+      <figcaption>Scannen, um diese Karte zu öffnen</figcaption>
+    </figure>
+  </main>
+
+  <script type="application/json" id="bc-data" set:html={scriptJson({ vcard: Buffer.from(vcard, 'utf8').toString('base64'), name: site.founder.name, url: cardUrl })} />
+</BaseLayout>
+
+<style is:global>
+  body:has(.bc) { background: var(--paper); }
+  .bc { max-width: 440px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) var(--gutter) max(40px, env(safe-area-inset-bottom)); display: grid; gap: 24px; }
+  .bc-card { border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgb(17 19 22 / .06), 0 12px 32px rgb(17 19 22 / .10); }
+  .bc-front { background: var(--ink); aspect-ratio: 85 / 40; display: grid; place-items: center; position: relative; }
+  .bc-logo { width: 54%; height: auto; }
+  .bc-rule { position: absolute; left: 8%; right: 8%; bottom: 16%; height: 1px; background: var(--brass); }
+  .bc-back { background: var(--white); padding: 26px 26px 28px; }
+  .bc-back h1 { margin: 0; font: 600 1.5rem/1.2 var(--f-text); letter-spacing: -0.01em; color: var(--ink); }
+  .bc-role { margin: 4px 0 22px; color: var(--stone); }
+  .bc-meta { margin: 0; font: 400 0.9rem/1.85 var(--f-mono); color: var(--graphite); }
+  .bc-meta a { color: inherit; text-decoration: none; }
+  .bc-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bc-actions .bc-save { grid-column: 1 / -1; justify-content: center; min-height: 48px; border-radius: 999px; }
+  .bc-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 999px; background: var(--white); color: var(--ink); font: 500 0.95rem var(--f-text); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .bc-btn:active { background: var(--mark); }
+  .bc-qr { margin: 8px 0 0; display: grid; justify-items: center; gap: 10px; }
+  .bc-qr img { width: 180px; height: 180px; padding: 14px; background: var(--white); border-radius: 12px; }
+  .bc-qr figcaption { font: 400 0.8rem var(--f-mono); color: var(--stone); }
+</style>
+
+<script>
+  const data = JSON.parse(document.getElementById('bc-data')?.textContent ?? '{}') as { vcard: string; name: string; url: string };
+  const save = document.getElementById('bc-save');
+  const share = document.getElementById('bc-share');
+
+  if (save && data.vcard) {
+    save.hidden = false;
+    save.addEventListener('click', () => {
+      // The vCard is Base64-encoded in the page so address harvesters cannot find the e-mail address.
+      const text = new TextDecoder().decode(Uint8Array.from(atob(data.vcard), (c) => c.charCodeAt(0)));
+      const file = new Blob([text], { type: 'text/vcard;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = `${data.name}.vcf`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+  }
+
+  if (share && 'share' in navigator) {
+    share.hidden = false;
+    share.addEventListener('click', () => {
+      navigator.share({ title: data.name, url: data.url }).catch(() => {});
+    });
+  }
+</script>
