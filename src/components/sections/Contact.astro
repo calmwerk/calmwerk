@@ -4,14 +4,14 @@ import { getEntry } from 'astro:content';
 import { site } from '../../data/site';
 import Email from '../Email.astro';
 
-const foto = (await getEntry('ueber', 'philipp-kremer'))?.data.foto;
+const photo = (await getEntry('about', 'philipp-kremer'))?.data.photo;
 ---
 
-<!-- Großer, mittiger Abschluss: eine Aussage, zwei Wege, die Adresse zum Kopieren. -->
-<section class="section dark contact contact-center" id="kontakt" aria-labelledby="kontakt-title">
+<!-- Large centred closing section: one statement, two ways to get in touch, the address to copy. -->
+<section class="section dark contact contact-center" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <p class="label">Kontakt</p>
-    <h2 id="kontakt-title">Lassen Sie uns über Ihre Website sprechen.</h2>
+    <h2 id="contact-title">Lassen Sie uns über Ihre Website sprechen.</h2>
     <p class="lede">Kostenloses Erstgespräch, 30 Minuten, vor Ort in Karlsruhe oder online. Antwort innerhalb eines Werktags.</p>
     <div class="ctas">
       <Email class="btn light" subject={`Erstgespräch ${site.name}`}>E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></Email>
@@ -19,7 +19,7 @@ const foto = (await getEntry('ueber', 'philipp-kremer'))?.data.foto;
     </div>
     <p class="contact-mail"><Email /> · <button class="copy" type="button" data-copy-m>kopieren</button></p>
     <div class="contact-person">
-      {foto && <Image src={foto} alt="" width={112} height={112} fit="cover" position="top" loading="lazy" />}
+      {photo && <Image src={photo} alt="" width={112} height={112} fit="cover" position="top" loading="lazy" />}
       <p><b>Sie schreiben direkt mir.</b><span>{site.founder.name}, {site.founder.jobTitle}</span></p>
     </div>
   </div>

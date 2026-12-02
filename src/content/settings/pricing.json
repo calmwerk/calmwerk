@@ -1,0 +1,73 @@
+{
+  "packages": [
+    {
+      "name": "Start-Website",
+      "contents": "Onepager oder kleine Website bis 5 Seiten, Domain, E-Mail, einfach selbst zu pflegen",
+      "duration": "1–2 Wochen",
+      "price": 1490,
+      "from": true
+    },
+    {
+      "name": "Business-Website",
+      "contents": "Konzept, Design nach Ihrem Erscheinungsbild, bis 15 Seiten, Suchmaschinen-Grundlagen, auf Anfragen optimiert",
+      "duration": "3–4 Wochen",
+      "price": 2900,
+      "from": true
+    },
+    {
+      "name": "Shopify-Shop",
+      "contents": "Einrichtung, eigenes Theme, Zahlung, Versand, Einbindung der Rechtstexte",
+      "duration": "3–4 Wochen",
+      "price": 3490,
+      "from": true
+    },
+    {
+      "name": "Automatisierung",
+      "contents": "Ein Ablauf analysiert und automatisiert, zum Beispiel Anfrage → Kundenliste → Antwortmail",
+      "duration": "1–2 Wochen",
+      "price": 990,
+      "from": true
+    },
+    {
+      "name": "KI-Assistent",
+      "contents": "Internes Dashboard mit Anbindung an Mail, Kalender und Daten; KI für Routineaufgaben",
+      "duration": "4–6 Wochen",
+      "price": 3900,
+      "from": true
+    },
+    {
+      "name": "Digital-Check",
+      "contents": "Analyse Ihres Auftritts mit Befundliste und Maßnahmenplan; wird bei Auftrag angerechnet",
+      "duration": "1 Tag",
+      "price": 290,
+      "from": false
+    }
+  ],
+  "care": [
+    {
+      "name": "Care",
+      "price": 49,
+      "from": false,
+      "text": "Überwachung, Updates, Backups, Sicherheit, kleine Änderungen bis 30 Minuten."
+    },
+    {
+      "name": "Care Plus",
+      "price": 149,
+      "from": false,
+      "text": "Wie Care, dazu zwei Stunden Änderungen und Pflege Ihres Shops."
+    },
+    {
+      "name": "Growth",
+      "price": 390,
+      "from": false,
+      "text": "Monatliche Auswertung, Optimierung für Suche und Anfragen, vier Stunden Weiterentwicklung."
+    },
+    {
+      "name": "Automation Care",
+      "price": 99,
+      "from": true,
+      "text": "Betrieb und Anpassung Ihrer Automatisierungen, KI-Kosten transparent."
+    }
+  ],
+  "note": "Alle Preise netto. Zahlung: 50 % bei Auftrag, 50 % bei Abnahme. Betreuung monatlich kündbar."
+}

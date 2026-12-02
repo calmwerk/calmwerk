@@ -1,13 +1,13 @@
-# Baut die Website mit Astro und veröffentlicht sie auf GitHub Pages.
-# Einmalig nötig: Settings → Pages → Source: „GitHub Actions“.
-name: Website veröffentlichen
+# Builds the website with Astro and publishes it on GitHub Pages.
+# One-time setup: Settings → Pages → Source: "GitHub Actions".
+name: Deploy website
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # Das Calmwerk CMS sendet nach jedem Speichern „cms-publish“ (läuft auf main).
+  # The Calmwerk CMS sends "cms-publish" after every save (runs on main).
   repository_dispatch:
     types: [cms-publish]
 
@@ -30,12 +30,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Aktuelle Inhalte aus dem CMS (cms.calmwerk.de, Mandant „Calmwerk“).
+      # Current content from the CMS (cms.calmwerk.de, tenant "Calmwerk").
       - run: npm run cms:sync
         env:
           CMS_URL: https://cms.calmwerk.de
-          CMS_MANDANT_ID: '2'
-      # Liefert Adresse und Basispfad der Pages-Seite (calmwerk.github.io/calmwerk/ oder calmwerk.de).
+          CMS_TENANT_ID: '2'
+      # Provides address and base path of the Pages site (calmwerk.github.io/calmwerk/ or calmwerk.de).
       - id: pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6

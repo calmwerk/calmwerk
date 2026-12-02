@@ -3,7 +3,7 @@
   "type": "module",
   "version": "2.3.1",
   "private": true,
-  "description": "Firmenwebsite von Calmwerk – Websites, Shops und Automatisierung in Karlsruhe.",
+  "description": "Calmwerk company website: websites, shops and automation in Karlsruhe.",
   "engines": {
     "node": ">=22.12.0"
   },

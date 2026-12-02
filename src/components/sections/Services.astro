@@ -1,0 +1,39 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { layers } from '../../data/site';
+
+// What each layer builds on: makes the stack understandable without the picture.
+const foundation: Record<number, string> = { 1: 'Das Fundament', 2: 'Baut auf der Präsenz auf', 3: 'Baut auf den Prozessen auf' };
+---
+
+<section class="section dark" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <SectionHead label="Leistungen" titleId="services-title">
+      Ein System aus drei Schichten, das mit Ihnen wächst.
+      <Fragment slot="lede">Viele Agenturen liefern eine Website und sind dann fertig. Calmwerk baut so, dass später Automatisierungen und KI andocken können, ohne neu anzufangen.</Fragment>
+    </SectionHead>
+    <!-- Three layers stacked top to bottom: presence carries processes, processes carry AI. -->
+    <ol class="stack">
+      {
+        [...layers].reverse().map((layer) => (
+          <li class="stack-layer" style={`--level:${layer.number}`}>
+            <div class="stack-mark" aria-hidden="true">
+              <span class="stack-num">0{layer.number}</span>
+              <span class="stack-icon">
+                {[3, 2, 1].map((n) => <i class:list={{ active: n === layer.number }} />)}
+              </span>
+            </div>
+            <div class="stack-head">
+              <p class="stack-base">Schicht {layer.number} von 3 · {foundation[layer.number]}</p>
+              <h3>{layer.title}</h3>
+              <p>{layer.text}</p>
+            </div>
+            <ul>
+              {layer.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

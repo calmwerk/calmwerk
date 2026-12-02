@@ -6,20 +6,20 @@ import '../styles/global.css';
 import { site } from '../data/site';
 
 interface Props {
-  /** Inhalt des <title>-Tags. */
+  /** Content of the <title> tag. */
   title: string;
   description: string;
-  /** Titel für Social-Media-Vorschauen; Standard ist `title`. */
+  /** Title for social previews; defaults to `title`. */
   socialTitle?: string;
-  /** true = Seite nicht in Suchergebnissen anzeigen. */
+  /** true = keep the page out of search results. */
   noindex?: boolean;
-  /** Ohne Canonical (z. B. 404-Seite). */
+  /** Without canonical link (e.g. the 404 page). */
   canonical?: boolean;
-  /** Strukturierte Daten (schema.org) als Objekt. */
+  /** Structured data (schema.org) as an object. */
   jsonLd?: object;
-  /** Eigenes Web-Manifest (z. B. damit „Zum Home-Bildschirm“ diese Seite statt der Startseite öffnet). */
+  /** Own web manifest (e.g. so that "Add to Home Screen" opens this page instead of the homepage). */
   manifest?: string;
-  /** Name unter dem Icon auf dem Home-Bildschirm. */
+  /** Name below the icon on the home screen. */
   appTitle?: string;
 }
 
@@ -75,7 +75,7 @@ const ogImage = absoluteUrl(site.ogImage);
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} sizes="180x180" />
     <link rel="manifest" href={withBase(manifest)} />
 
-    <!-- Als App auf dem Homescreen (iOS und Android) -->
+    <!-- As an app on the home screen (iOS and Android) -->
     <meta name="application-name" content={appTitle} />
     <meta name="apple-mobile-web-app-title" content={appTitle} />
     <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -1,24 +1,24 @@
 ---
 /**
- * E-Mail-Adresse, die Adress-Sammler nicht im HTML finden.
- * Im Quelltext steht die Adresse nur rückwärts und Base64-kodiert; src/scripts/main.ts setzt
- * Text und mailto-Link beim Laden zusammen. Ohne JavaScript steht lesbar „name [at] domain“ da,
- * damit Impressum und Kontakt für Menschen immer vollständig sind.
+ * E-mail address that address harvesters cannot find in the HTML.
+ * The source only contains the address reversed and Base64-encoded; src/scripts/main.ts assembles
+ * text and mailto link on load. Without JavaScript it reads "name [at] domain",
+ * so imprint and contact are always complete for people.
  */
 import { site } from '../data/site';
 
 interface Props {
-  /** Betreff für den mailto-Link. */
+  /** Subject for the mailto link. */
   subject?: string;
   class?: string;
 }
 
 const { subject, class: className } = Astro.props;
 const [user, domain] = site.email.split('@');
-const kodiert = Buffer.from([...site.email].reverse().join(''), 'utf8').toString('base64');
-const hatInhalt = Astro.slots.has('default');
+const encoded = Buffer.from([...site.email].reverse().join(''), 'utf8').toString('base64');
+const hasContent = Astro.slots.has('default');
 ---
 
-<a class={className} data-m={kodiert} data-subject={subject} data-keep={hatInhalt ? '' : undefined}>
-  {hatInhalt ? <slot /> : `${user} [at] ${domain}`}
+<a class={className} data-m={encoded} data-subject={subject} data-keep={hasContent ? '' : undefined}>
+  {hasContent ? <slot /> : `${user} [at] ${domain}`}
 </a>

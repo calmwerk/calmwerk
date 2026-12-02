@@ -1,16 +1,16 @@
 import type { APIRoute } from 'astro';
-import { betreuung, faq, pakete, schichten, site, zahlungshinweis } from '../data/site';
-import { eigeneProjekte, kundenreferenzen } from '../lib/referenzen';
+import { carePlans, faq, layers, packages, paymentNote, site } from '../data/site';
+import { clientReferences, ownProjects } from '../lib/references';
 import { absoluteUrl } from '../lib/url';
 import { formatEuro } from '../lib/format';
 
 /**
- * llms.txt: kurze, klare Zusammenfassung für KI-Assistenten (Vorschlag von llmstxt.org).
- * Alles kommt aus denselben Daten wie die Website, damit nichts auseinanderläuft.
+ * llms.txt: a short, clear summary for AI assistants (proposal from llmstxt.org).
+ * Everything comes from the same data as the website so nothing drifts apart.
  */
 export const GET: APIRoute = async () => {
-  const referenzen = await kundenreferenzen();
-  const eigene = await eigeneProjekte();
+  const clients = await clientReferences();
+  const own = await ownProjects();
   const { address } = site;
 
   const text = [
@@ -29,26 +29,26 @@ export const GET: APIRoute = async () => {
     '',
     '## Leistungen',
     '',
-    ...schichten.map((s) => `- ${s.titel}: ${s.text} (${s.punkte.join(', ')})`),
+    ...layers.map((l) => `- ${l.title}: ${l.text} (${l.items.join(', ')})`),
     '',
     '## Pakete und Preise (netto, Festpreis)',
     '',
-    ...pakete.map((p) => `- ${p.name}: ${formatEuro(p.preis, p.ab)}, ${p.dauer}. ${p.inhalt}`),
+    ...packages.map((p) => `- ${p.name}: ${formatEuro(p.price, p.from)}, ${p.duration}. ${p.contents}`),
     '',
     '## Betreuung nach dem Livegang (pro Monat)',
     '',
-    ...betreuung.map((b) => `- ${b.name}: ${formatEuro(b.preis, b.ab)}. ${b.text}`),
+    ...carePlans.map((c) => `- ${c.name}: ${formatEuro(c.price, c.from)}. ${c.text}`),
     '',
-    zahlungshinweis,
+    paymentNote,
     '',
     '## Referenzen',
     '',
-    ...referenzen.map((r) => `- ${r.data.title} (${r.data.branche}, ${r.data.ort}): ${r.data.umfang}. ${r.data.fokus}.`),
-    ...eigene.map((e) => `- ${e.data.title} (eigenes Projekt, ${e.data.branche}): ${(e.body ?? '').trim()}`),
+    ...clients.map((r) => `- ${r.data.title} (${r.data.industry}, ${r.data.location}): ${r.data.scope}. ${r.data.focus}.`),
+    ...own.map((p) => `- ${p.data.title} (eigenes Projekt, ${p.data.industry}): ${(p.body ?? '').trim()}`),
     '',
     '## Häufige Fragen',
     '',
-    ...faq.flatMap((f) => [`### ${f.frage}`, '', f.antwort, '']),
+    ...faq.flatMap((f) => [`### ${f.question}`, '', f.answer, '']),
     '## Gründer',
     '',
     `${site.founder.name}, Fachinformatiker für Anwendungsentwicklung, 8 Jahre Softwareentwicklung. Zertifikate: ${site.founder.credentials.join(', ')}.`,
@@ -56,8 +56,8 @@ export const GET: APIRoute = async () => {
     '## Seiten',
     '',
     `- [Startseite](${absoluteUrl()})`,
-    `- [Impressum](${absoluteUrl('impressum')})`,
-    `- [Datenschutz](${absoluteUrl('datenschutz')})`,
+    `- [Impressum](${absoluteUrl('imprint')})`,
+    `- [Datenschutz](${absoluteUrl('privacy')})`,
     '',
   ].join('\n');
 

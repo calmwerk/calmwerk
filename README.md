@@ -54,7 +54,7 @@ Seite neu; `scripts/cms-sync.mjs` lädt dabei Texte und Bilder und legt sie unte
 Besucher haben keinen Kontakt zum CMS. Lokal: `npm run cms:sync`, dann `npm run dev`.
 
 <p align="center">
-  <img src="public/assets/img/og-startseite.png" alt="Startseite von calmwerk.de" width="720">
+  <img src="public/assets/img/og-home.png" alt="Startseite von calmwerk.de" width="720">
 </p>
 
 ---

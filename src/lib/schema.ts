@@ -1,12 +1,12 @@
-import { faq, pakete, site } from '../data/site';
+import { faq, packages, site } from '../data/site';
 import { absoluteUrl } from './url';
 
 /**
- * Strukturierte Daten (schema.org) für die Startseite.
- * Pakete und Preise kommen aus src/data/site.ts, damit Seite und Google-Daten nie auseinanderlaufen.
+ * Structured data (schema.org) for the homepage.
+ * Packages and prices come from src/data/site.ts so the page and the search engine data never drift apart.
  */
-export function startseiteSchema() {
-  // Ohne Schrägstrich am Ende, damit `${base}/#business` korrekt wird.
+export function homeSchema() {
+  // Without a trailing slash so that `${base}/#business` is correct.
   const base = absoluteUrl().replace(/\/$/, '');
   const { address } = site;
 
@@ -43,13 +43,13 @@ export function startseiteSchema() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Pakete',
-          itemListElement: pakete.map((p) => ({
+          itemListElement: packages.map((p) => ({
             '@type': 'Offer',
             name: p.name,
-            description: p.inhalt,
+            description: p.contents,
             priceSpecification: {
               '@type': 'PriceSpecification',
-              ...(p.ab ? { minPrice: p.preis } : { price: p.preis }),
+              ...(p.from ? { minPrice: p.price } : { price: p.price }),
               priceCurrency: 'EUR',
               valueAddedTaxIncluded: false,
             },
@@ -69,11 +69,11 @@ export function startseiteSchema() {
       },
       {
         '@type': 'FAQPage',
-        '@id': `${base}/#fragen`,
+        '@id': `${base}/#faq`,
         mainEntity: faq.map((f) => ({
           '@type': 'Question',
-          name: f.frage,
-          acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
         })),
       },
       {

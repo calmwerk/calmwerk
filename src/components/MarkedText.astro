@@ -1,20 +1,20 @@
 ---
 /**
- * Text, in dem ein Teil wie mit der Maus markiert erscheint (<mark>).
- * Kommt der markierte Teil im Text nicht vor, wird der Text ohne Markierung gezeigt.
+ * Text in which one part looks as if it were selected with the mouse (<mark>).
+ * If the highlighted part does not occur in the text, the text is shown without a highlight.
  */
 interface Props {
   text: string;
-  markierung?: string;
+  highlight?: string;
 }
 
-const { text, markierung = '' } = Astro.props;
-const start = markierung ? text.indexOf(markierung) : -1;
+const { text, highlight = '' } = Astro.props;
+const start = highlight ? text.indexOf(highlight) : -1;
 ---
 
 {
   start >= 0 ? (
-    <>{text.slice(0, start)}<mark>{markierung}</mark>{text.slice(start + markierung.length)}</>
+    <>{text.slice(0, start)}<mark>{highlight}</mark>{text.slice(start + highlight.length)}</>
   ) : (
     text
   )

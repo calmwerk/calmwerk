@@ -2,19 +2,25 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Veröffentlichungsort: der Workflow übergibt die Werte aus GitHub Pages
-// (calmwerk.github.io/calmwerk/ oder später calmwerk.de). Lokal gilt calmwerk.de.
+// Where the site is published: the workflow passes the values from GitHub Pages
+// (calmwerk.github.io/calmwerk/ or calmwerk.de). Locally calmwerk.de applies.
 const site = process.env.SITE_URL || 'https://calmwerk.de';
 const base = process.env.BASE_PATH || '/';
 
-// Seiten, die nicht in die Sitemap gehören (stehen auf noindex).
-const NOINDEX = ['impressum', 'datenschutz', '404', 'karte'];
+// Pages that do not belong in the sitemap (noindex), including the redirects from the former German URLs.
+const NOINDEX = ['imprint', 'privacy', '404', 'card', 'impressum', 'datenschutz', 'karte'];
 
 export default defineConfig({
   site,
   base,
-  // Ausgabe als impressum.html statt impressum/index.html – die bisherigen URLs bleiben gültig.
+  // Output imprint.html instead of imprint/index.html.
   build: { format: 'file' },
+  // Former German URLs keep working (business cards, e-mail signatures, links elsewhere).
+  redirects: {
+    '/impressum': '/imprint',
+    '/datenschutz': '/privacy',
+    '/karte': '/card',
+  },
   trailingSlash: 'ignore',
   integrations: [
     sitemap({

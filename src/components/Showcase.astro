@@ -1,64 +1,66 @@
 ---
 /**
- * Projektübersicht als laufende Reihe: Kundenreferenzen und eigene Projekte.
- * Antippen öffnet die Seite in einem Dialog. Ohne JavaScript oder mit „Bewegung reduzieren“
- * stehen die Reihen still und lassen sich seitlich scrollen.
+ * Project showcase as a running row: client references and own projects.
+ * Tapping a tile opens the project in a dialog. Without JavaScript or with "reduce motion"
+ * the row stands still and can be scrolled sideways.
  */
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
-import { eigeneProjekte, kundenreferenzen } from '../lib/referenzen';
+import { clientReferences, ownProjects } from '../lib/references';
 
-interface Eintrag {
+interface Entry {
   id: string;
-  art: 'Referenz' | 'Eigenes Projekt';
+  kindLabel: 'Referenz' | 'Eigenes Projekt';
+  own: boolean;
   name: string;
-  branche: string;
-  ort?: string;
-  bild: ImageMetadata;
-  bildAlt: string;
-  /** Beschreibung aus dem CMS, als Markdown gerendert (fett, Links). */
-  Text: Awaited<ReturnType<typeof render>>['Content'];
-  liste: [string, string][];
+  industry: string;
+  location?: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  /** Description from the CMS, rendered as Markdown (bold, links). */
+  Body: Awaited<ReturnType<typeof render>>['Content'];
+  details: [string, string][];
 }
 
-async function eintrag(r: CollectionEntry<'referenzen'>): Promise<Eintrag> {
-  const eigen = r.data.art === 'eigen';
-  const liste: [string, string | undefined][] = eigen
-    ? [['Technik', r.data.technik]]
-    : [['Umfang', r.data.umfang], ['Fokus', r.data.fokus]];
+async function toEntry(r: CollectionEntry<'references'>): Promise<Entry> {
+  const own = r.data.kind === 'own';
+  const details: [string, string | undefined][] = own
+    ? [['Technik', r.data.tech]]
+    : [['Umfang', r.data.scope], ['Fokus', r.data.focus]];
   return {
-    id: `${eigen ? 'eigen' : 'ref'}-${r.id}`,
-    art: eigen ? 'Eigenes Projekt' : 'Referenz',
+    id: `${own ? 'own' : 'ref'}-${r.id}`,
+    kindLabel: own ? 'Eigenes Projekt' : 'Referenz',
+    own,
     name: r.data.title,
-    branche: r.data.branche,
-    ort: r.data.ort,
-    bild: r.data.image,
-    bildAlt: r.data.imageAlt,
-    Text: (await render(r)).Content,
-    liste: liste.filter((z): z is [string, string] => Boolean(z[1])),
+    industry: r.data.industry,
+    location: r.data.location,
+    image: r.data.image,
+    imageAlt: r.data.imageAlt,
+    Body: (await render(r)).Content,
+    details: details.filter((d): d is [string, string] => Boolean(d[1])),
   };
 }
 
-const eintraege: Eintrag[] = await Promise.all([...(await kundenreferenzen()), ...(await eigeneProjekte())].map(eintrag));
-// Genug Kopien, damit die Reihe auch auf breiten Bildschirmen lückenlos läuft (eine Kopie ≈ 440 px je Kachel).
-const kopien = Math.max(2, Math.ceil(2400 / (eintraege.length * 440)) + 1);
+const entries: Entry[] = await Promise.all([...(await clientReferences()), ...(await ownProjects())].map(toEntry));
+// Enough copies for the row to run without gaps on wide screens too (one copy ≈ 440 px per tile).
+const copies = Math.max(2, Math.ceil(2400 / (entries.length * 440)) + 1);
 ---
 
-<div class="showcase" id="referenzen" aria-label="Projekte">
+<div class="showcase" id="references" aria-label="Projekte">
   <div class="marquee">
-    <div class="track" style={`--copies:${kopien}`}>
-      {Array.from({ length: kopien }, (_, kopie) => kopie).map((kopie) =>
-        eintraege.map((e) => (
+    <div class="track" style={`--copies:${copies}`}>
+      {Array.from({ length: copies }, (_, copy) => copy).map((copy) =>
+        entries.map((e) => (
           <button
             class="tile"
             type="button"
             data-open={`sc-${e.id}`}
-            aria-hidden={kopie > 0 ? 'true' : undefined}
-            tabindex={kopie > 0 ? -1 : undefined}
-            aria-label={kopie === 0 ? `${e.art}: ${e.name}, ${e.branche} – ansehen` : undefined}
+            aria-hidden={copy > 0 ? 'true' : undefined}
+            tabindex={copy > 0 ? -1 : undefined}
+            aria-label={copy === 0 ? `${e.kindLabel}: ${e.name}, ${e.industry} – ansehen` : undefined}
           >
-            <Image src={e.bild} alt="" widths={[420, 840]} sizes="420px" loading="lazy" />
-            <span class="tile-tag mono">{e.art}</span>
+            <Image src={e.image} alt="" widths={[420, 840]} sizes="420px" loading="lazy" />
+            <span class="tile-tag mono">{e.kindLabel}</span>
           </button>
         )),
       )}
@@ -67,26 +69,26 @@ const kopien = Math.max(2, Math.ceil(2400 / (eintraege.length * 440)) + 1);
   <p class="showcase-note small">Antippen für Details</p>
 
   {
-    eintraege.map((e) => (
+    entries.map((e) => (
       <dialog class="sc-dialog" id={`sc-${e.id}`} aria-labelledby={`sc-${e.id}-title`}>
         <div class="sc-head">
           <div>
-            <p class="label">{e.art} · {e.branche}{e.ort ? ` · ${e.ort}` : ''}</p>
+            <p class="label">{e.kindLabel} · {e.industry}{e.location ? ` · ${e.location}` : ''}</p>
             <h3 id={`sc-${e.id}-title`}>{e.name}</h3>
           </div>
           <button class="sc-close" type="button" data-close aria-label="Schließen">Schließen</button>
         </div>
         <div class="sc-body">
           <div class="sc-shot">
-            <Image src={e.bild} alt={e.bildAlt} widths={[720, 1100, 1440]} sizes="(max-width: 1140px) 94vw, 1100px" loading="lazy" />
+            <Image src={e.image} alt={e.imageAlt} widths={[720, 1100, 1440]} sizes="(max-width: 1140px) 94vw, 1100px" loading="lazy" />
           </div>
           <div class="sc-info">
-            <div class="sc-text"><e.Text /></div>
+            <div class="sc-text"><e.Body /></div>
             <dl>
-              {e.liste.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+              {e.details.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
             </dl>
-            {e.art === 'Eigenes Projekt' && <p class="mono">Für den eigenen Gebrauch gebaut. Dieselbe Technik steckt in Kundenprojekten.</p>}
-            <a class="btn" href="#kontakt" data-close>{e.art === 'Eigenes Projekt' ? 'Über ein Projekt sprechen' : 'So eine Website für meinen Betrieb'} <span class="arrow" aria-hidden="true">→</span></a>
+            {e.own && <p class="mono">Für den eigenen Gebrauch gebaut. Dieselbe Technik steckt in Kundenprojekten.</p>}
+            <a class="btn" href="#contact" data-close>{e.own ? 'Über ein Projekt sprechen' : 'So eine Website für meinen Betrieb'} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </dialog>

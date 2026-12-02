@@ -1,20 +1,20 @@
-name: GitHub-Release
+name: GitHub release
 
-# Legt zu jedem Versions-Tag (v1.0.0, v2.0.0 …) ein Release mit automatischen Notizen an.
-# Manuell starten: Tag und optional den Commit angeben; fehlt der Tag, legt GitHub ihn auf diesem Commit an.
+# Creates a release with generated notes for every version tag (v1.0.0, v2.0.0 …).
+# Manual run: give the tag and optionally the commit; if the tag is missing, GitHub creates it on that commit.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag, z. B. v1.0.0'
+        description: 'Tag, e.g. v1.0.0'
         required: true
       target:
-        description: 'Commit für einen neuen Tag (leer = aktueller Stand von main)'
+        description: 'Commit for a new tag (empty = current main)'
         required: false
       replace:
-        description: 'Vorhandenes Release und Tag zuerst löschen und neu anlegen'
+        description: 'Delete an existing release and tag first, then recreate them'
         type: boolean
         default: false
 
@@ -25,7 +25,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Release anlegen
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -37,7 +37,7 @@ jobs:
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" 2>/dev/null || true
           fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG gibt es schon."
+            echo "Release $TAG already exists."
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "Calmwerk $TAG" --generate-notes
           fi

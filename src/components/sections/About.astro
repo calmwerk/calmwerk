@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import MarkedText from '../MarkedText.astro';
+import { facts, site } from '../../data/site';
+
+const about = await getEntry('about', 'philipp-kremer');
+if (!about) throw new Error('src/content/about/philipp-kremer.md is missing');
+const { photo, photoAlt, intro, text, highlight } = about.data;
+
+// Three figures that show at a glance how Calmwerk works.
+const figures: [string, string][] = [
+  ['8 Jahre', 'Softwareentwicklung'],
+  ['1', 'Ansprechpartner von Anfang bis Ende'],
+  ['3–4 Wo.', 'bis Ihre Website online ist'],
+];
+---
+
+<!-- Large photo on the left, text, three figures and key facts on the right. -->
+<section class="section section-white" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class:list={['about-split', { 'no-portrait': !photo }]}>
+      {
+        photo && (
+          <figure class="portrait">
+            <Image src={photo} alt={photoAlt} widths={[400, 640, 900]} sizes="(max-width: 860px) 92vw, 460px" loading="lazy" />
+          </figure>
+        )
+      }
+      <div class="about-body">
+        <p class="label">Über mich</p>
+        <h2 id="about-title">{site.founder.name}. Ein Ansprechpartner, von der Idee bis online.</h2>
+        <p class="lede">{intro}</p>
+        <p class="about-text"><MarkedText text={text} highlight={highlight} /></p>
+        <div class="stats">
+          {figures.map(([value, label]) => <div><b>{value}</b><span>{label}</span></div>)}
+        </div>
+        <div class="facts">
+          {facts.map(([key, value]) => <div><span>{key}</span><span>{value}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -5,12 +5,12 @@ Nicht Teil der Website – liegt hier nur als Vorlage.
 
 ## Verwenden
 
-1. `signatur.html` im Browser öffnen.
+1. `signature.html` im Browser öffnen.
 2. Alles markieren (Strg+A bzw. ⌘+A) und kopieren.
 3. Im Mailprogramm als Signatur einfügen (Wege siehe unten).
 
-Das Logo wird von `https://calmwerk.de/assets/img/signatur-logo.png` geladen. Die Datei
-`public/assets/img/signatur-logo.png` darf deshalb nicht gelöscht oder umbenannt werden,
+Das Logo wird von `https://calmwerk.de/assets/img/email-signature-logo.png` geladen. Die Datei
+`public/assets/img/email-signature-logo.png` darf deshalb nicht gelöscht oder umbenannt werden,
 sonst fehlt das Logo in allen bereits versendeten und künftigen Mails.
 
 Das Logo ist ein transparentes PNG in Grau (#7A8087) mit Messing-Akzent, damit es auf hellem und
@@ -19,7 +19,7 @@ hinter dem Logo würde im Dunkelmodus als Kasten erscheinen.
 
 ## Für weitere Personen
 
-In `signatur.html` ändern: Name, Rolle, E-Mail-Adresse und Telefon (die beiden letzten jeweils zweimal: im Link `mailto:…` bzw. `tel:…` und im sichtbaren Text).
+In `signature.html` ändern: Name, Rolle, E-Mail-Adresse und Telefon (die beiden letzten jeweils zweimal: im Link `mailto:…` bzw. `tel:…` und im sichtbaren Text).
 Alles andere bleibt gleich. E-Mail-Programme ignorieren Stylesheets und laden keine Webfonts,
 deshalb stehen alle Angaben als Inline-Styles in Tabellen.
 
@@ -50,3 +50,6 @@ philipp.kremer@calmwerk.de
 +49 163 7285172
 calmwerk.de · Karlsruhe
 ```
+
+**Übergang:** Ältere Signaturen laden das Logo noch von `assets/img/signatur-logo.png`. Die Kopie unter
+diesem Namen bleibt liegen, bis die Signatur in Zoho mit `signature.html` neu eingefügt ist; danach kann sie weg.

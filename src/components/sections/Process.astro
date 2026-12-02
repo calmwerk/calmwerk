@@ -1,16 +1,16 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import { ablauf } from '../../data/site';
+import { processSteps } from '../../data/site';
 ---
 
-<section class="section" id="ablauf" aria-labelledby="ablauf-title">
+<section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
-    <SectionHead label="Ablauf" titleId="ablauf-title">
+    <SectionHead label="Ablauf" titleId="process-title">
       Vom ersten Gespräch zur fertigen Website in vier Schritten.
       <Fragment slot="lede">Eine Website dauert drei bis vier Wochen, weil bewährte Bausteine wiederverwendet werden. Sie sehen den Fortschritt jederzeit live.</Fragment>
     </SectionHead>
     <ol class="steps">
-      {ablauf.map((schritt) => <li><h3>{schritt.titel}</h3><p>{schritt.text}</p><span class="mono">{schritt.dauer}</span></li>)}
+      {processSteps.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p><span class="mono">{step.duration}</span></li>)}
     </ol>
   </div>
 </section>
