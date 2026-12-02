@@ -58,6 +58,13 @@ export const paymentNote = pricing.note;
 
 export const site = {
   name: 'Calmwerk',
+  /** Website statistics with Umami on our own server (statistics.calmwerk.de): no cookies, no IP addresses stored. */
+  statistics: {
+    scriptUrl: 'https://statistics.calmwerk.de/script.js',
+    websiteId: '4bab8ba2-eb19-43c2-b9e5-3e53b79c3c26',
+    /** Count only on the live domain, not locally or in previews. */
+    domain: 'calmwerk.de',
+  },
   legalName: 'Calmwerk – Philipp Kremer',
   claim: 'Digitale Systeme, die ruhig laufen.',
   description:

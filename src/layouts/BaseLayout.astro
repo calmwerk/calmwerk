@@ -84,6 +84,18 @@ const ogImage = absoluteUrl(site.ogImage);
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 
     {jsonLd && <script is:inline type="application/ld+json" set:html={scriptJson(jsonLd)} />}
+
+    <!-- Statistics (Umami, own server): no cookies, no stored IP addresses, respects Do Not Track; see /privacy -->
+    <script
+      is:inline
+      defer
+      src={site.statistics.scriptUrl}
+      data-website-id={site.statistics.websiteId}
+      data-domains={site.statistics.domain}
+      data-do-not-track="true"
+      data-exclude-search="true"
+      data-exclude-hash="true"
+    ></script>
   </head>
   <body>
     <slot />

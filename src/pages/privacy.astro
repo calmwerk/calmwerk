@@ -4,9 +4,9 @@ import { site } from '../data/site';
 import Email from '../components/Email.astro';
 ---
 
-<LegalLayout title="Datenschutz – Calmwerk" description="Datenschutzerklärung von Calmwerk: keine Cookies, kein Tracking, Hosting bei GitHub Pages und E-Mail über Zoho Mail.">
+<LegalLayout title="Datenschutz – Calmwerk" description="Datenschutzerklärung von Calmwerk: keine Cookies, anonyme Besucherstatistik auf eigenem Server in Deutschland, Hosting bei GitHub Pages und E-Mail über Zoho Mail.">
   <h1>Datenschutzerklärung</h1>
-  <p>Diese Website kommt ohne Cookies, ohne Tracking und ohne Analyse-Tools aus. Schriften und Bilder liegen bei der Website selbst und werden nicht von Drittanbietern wie Google Fonts geladen.</p>
+  <p>Diese Website setzt keine Cookies und nutzt keine Analyse-Dienste von Drittanbietern wie Google Analytics. Für eine anonyme Besucherstatistik betreibe ich die Open-Source-Software Umami auf meinem eigenen Server in Deutschland (siehe <a href="#statistik">Besucherstatistik</a>). Schriften und Bilder liegen bei der Website selbst und werden nicht von Drittanbietern wie Google Fonts geladen.</p>
 
   <h2>Verantwortlicher</h2>
   <p>
@@ -21,6 +21,49 @@ import Email from '../components/Email.astro';
   <p>Wenn Sie die Website aufrufen, verarbeitet GitHub technisch notwendige Daten, die Ihr Browser übermittelt, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Browser und Betriebssystem. Nach eigenen Angaben speichert GitHub die IP-Adressen der Besucherinnen und Besucher von GitHub-Pages-Seiten zu Sicherheitszwecken, auch wenn diese nicht bei GitHub angemeldet sind. Wie lange GitHub diese Daten aufbewahrt, legt GitHub selbst fest; ich habe darauf keinen Einfluss und keinen Zugriff auf diese Daten.</p>
   <p>Die Verarbeitung ist nötig, um die Website sicher und zuverlässig auszuliefern. Rechtsgrundlage ist mein berechtigtes Interesse an einem stabilen und sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
   <p>Dabei werden Daten in die USA übermittelt. GitHub stützt solche Übermittlungen nach eigenen Angaben auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO) und verweist in seiner Datenschutzerklärung auf das EU-US Data Privacy Framework. Weitere Informationen finden Sie in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+  <h2 id="statistik">Besucherstatistik (Umami)</h2>
+  <p>Um zu verstehen, welche Inhalte gelesen werden, und die Website zu verbessern, erstelle ich eine Besucherstatistik mit der Open-Source-Software Umami. Sie läuft unter statistics.calmwerk.de auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, in einem Rechenzentrum in Deutschland. Die Daten verlassen diesen Server nicht und werden nicht an Dritte weitergegeben.</p>
+  <p>Beim Aufruf einer Seite überträgt ein kleines Skript die aufgerufene Seite (ohne URL-Parameter), den Seitentitel, die verweisende Website, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache und den Zeitpunkt. Aus Ihrer IP-Adresse werden auf dem Server Land, Region und Stadt abgeleitet sowie ein Kennwert gebildet, mit dem die Aufrufe eines Besuchs zusammengefasst werden; dieser Kennwert ändert sich jeden Monat. Die IP-Adresse selbst wird nicht gespeichert. Es werden keine Cookies gesetzt und keine Daten in Ihrem Browser gespeichert; ein Wiedererkennen über längere Zeit oder über andere Websites hinweg ist nicht möglich.</p>
+  <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer bedarfsgerechten Gestaltung und Verbesserung der Website (Art. 6 Abs. 1 lit. f DSGVO). Die Statistikdaten werden nach 13 Monaten automatisch gelöscht. Mit Hetzner besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+  <p>Sendet Ihr Browser das Signal „Do Not Track“, wird nichts erfasst. Außerdem können Sie der Statistik jederzeit widersprechen (Art. 21 DSGVO): Mit der Schaltfläche unten merkt sich Ihr Browser in seinem lokalen Speicher, dass Ihre Besuche nicht gezählt werden sollen. Löschen Sie die Website-Daten Ihres Browsers, müssen Sie erneut widersprechen.</p>
+  <p class="opt-out">
+    <button type="button" class="btn ghost" id="statistics-opt-out" hidden>Statistik für diesen Browser abschalten</button>
+    <span id="statistics-status" role="status"></span>
+  </p>
+  <script is:inline>
+    (() => {
+      // Umami counts nothing while localStorage contains "umami.disabled" (set only by this button, no cookie).
+      const key = 'umami.disabled';
+      const button = document.getElementById('statistics-opt-out');
+      const status = document.getElementById('statistics-status');
+      if (!button || !status) return;
+      const disabled = () => {
+        try {
+          return Boolean(localStorage.getItem(key));
+        } catch {
+          return false;
+        }
+      };
+      const show = () => {
+        const off = disabled();
+        button.textContent = off ? 'Statistik wieder erlauben' : 'Statistik für diesen Browser abschalten';
+        status.textContent = off ? 'Ihre Besuche werden nicht gezählt.' : 'Ihre Besuche werden anonym gezählt.';
+      };
+      button.hidden = false;
+      show();
+      button.addEventListener('click', () => {
+        try {
+          if (disabled()) localStorage.removeItem(key);
+          else localStorage.setItem(key, '1');
+        } catch {
+          status.textContent = 'Ihr Browser erlaubt keinen lokalen Speicher; nutzen Sie „Do Not Track“.';
+          return;
+        }
+        show();
+      });
+    })();
+  </script>
 
   <h2>Kontakt per E-Mail</h2>
   <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten und gegebenenfalls ein Angebot zu erstellen (Art. 6 Abs. 1 lit. b DSGVO). Die Daten werden gelöscht, sobald sie nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>

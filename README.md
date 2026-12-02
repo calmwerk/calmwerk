@@ -46,7 +46,8 @@ diese Erfahrung zu Unternehmen in der Region.
 ## Diese Website
 
 Die Seite, die Sie hier im Quelltext sehen, hält, was Calmwerk verspricht: schnell, ohne Cookies,
-ohne Tracking, Schriften vom eigenen Server, barrierefrei gebaut.
+ohne Tracking-Dienste von Dritten (nur eine anonyme Statistik mit Umami auf dem eigenen Server in Deutschland),
+Schriften vom eigenen Server, barrierefrei gebaut.
 
 **Inhalte pflegen:** Referenzen, „Über mich“, Firmendaten und Preise kommen aus dem
 [Calmwerk CMS](https://cms.calmwerk.de/admin) (Mandant „Calmwerk“). Nach dem Speichern baut GitHub Actions die
