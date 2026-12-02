@@ -11,8 +11,8 @@
 //   Settings                       → src/content/settings/company.json
 //   Settings → additional data     → src/content/settings/pricing.json, region in company.json
 //
-// The CMS still uses German collection and field names. They are translated in the "CMS fields" section
-// below and nowhere else.
+// Since CMS 0.5 all names are English. Until every CMS server is updated, the former German names
+// are still accepted here; the fallbacks can be removed afterwards (marked "legacy").
 
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -25,43 +25,49 @@ const root = process.cwd();
 const content = join(root, 'src', 'content');
 const assets = join(root, 'src', 'assets');
 
-// ---------- CMS fields (German names in the CMS) ----------
-const CMS_TENANT_FIELD = 'mandant';
-const CMS_REFERENCES = 'referenzen';
-const CMS_PAGES = 'seiten';
-const CMS_SETTINGS = 'einstellungen';
-const CMS_ABOUT_SLUG = 'ueber-mich';
+// ---------- CMS fields ----------
+const ABOUT_SLUG = 'ueber-mich';
+/** [current, legacy] collection names and tenant field. */
+const COLLECTIONS = {
+  references: ['references', 'referenzen'],
+  pages: ['pages', 'seiten'],
+  settings: ['settings', 'einstellungen'],
+};
+const TENANT_FIELD = ['tenant', 'mandant'];
+
+const pick = (o, en, de) => o?.[en] ?? o?.[de];
 
 const reference = (r) => ({
   title: r.title,
-  kind: r.art === 'eigen' ? 'own' : 'client',
-  industry: r.branche,
-  location: r.ort,
+  kind: r.kind ?? (r.art === 'eigen' ? 'own' : 'client'),
+  industry: pick(r, 'industry', 'branche'),
+  location: pick(r, 'location', 'ort'),
   order: r.order,
   published: r.published !== false,
-  scope: r.umfang,
-  focus: r.fokus,
-  tech: r.technik,
+  scope: pick(r, 'scope', 'umfang'),
+  focus: pick(r, 'focus', 'fokus'),
+  tech: pick(r, 'tech', 'technik'),
   image: r.image,
   text: r.text,
 });
 
-const aboutPage = (p) => ({ body: p.inhalt, image: p.bild });
+const aboutPage = (p) => ({ body: pick(p, 'content', 'inhalt'), image: pick(p, 'image', 'bild') });
 
 const company = (s, extra) => ({
   email: s.email,
-  phone: s.telefon,
-  street: s.strasse,
-  postalCode: s.plz,
-  city: s.ort,
+  phone: pick(s, 'phone', 'telefon'),
+  street: pick(s, 'street', 'strasse'),
+  postalCode: pick(s, 'postalCode', 'plz'),
+  city: pick(s, 'city', 'ort'),
   region: extra.region,
 });
 
-// Additional data is free JSON in the CMS; German keys are translated, English keys are taken as they are.
-const pick = (o, en, de) => o[en] ?? o[de];
+const settingsExtra = (s) => pick(s, 'extra', 'zusatz') ?? {};
+
+// Pricing in the additional data: English keys, legacy German keys accepted.
 const pricing = (extra) => {
   const p = pick(extra, 'pricing', 'preise');
-  if (!p) throw new Error('Settings → additional data needs "preise" (pricing)');
+  if (!p) throw new Error('Settings → additional data needs "pricing"');
   return {
     packages: pick(p, 'packages', 'pakete').map((x) => ({
       name: x.name,
@@ -81,12 +87,18 @@ const pricing = (extra) => {
 };
 // ---------- end of CMS fields ----------
 
-async function api(collection, params) {
-  const query = new URLSearchParams({ [`where[${CMS_TENANT_FIELD}][equals]`]: TENANT, depth: '1', limit: '100', ...params });
-  const url = `${CMS}/api/${collection}?${query}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`CMS responded with HTTP ${res.status} to ${url}`);
-  return (await res.json()).docs;
+/** Fetch a collection of the tenant; falls back to the legacy German names (CMS before 0.5). */
+async function api(kind, params) {
+  const [current, legacy] = COLLECTIONS[kind];
+  for (const [collection, tenantField] of [[current, TENANT_FIELD[0]], [legacy, TENANT_FIELD[1]]]) {
+    const query = new URLSearchParams({ [`where[${tenantField}][equals]`]: TENANT, depth: '1', limit: '100', ...params });
+    const url = `${CMS}/api/${collection}?${query}`;
+    const res = await fetch(url);
+    if (res.status === 404 && collection === current) continue;
+    if (!res.ok) throw new Error(`CMS responded with HTTP ${res.status} to ${url}`);
+    return (await res.json()).docs;
+  }
+  throw new Error(`Collection "${current}" not found in the CMS`);
 }
 
 async function downloadImage(media, target) {
@@ -163,7 +175,7 @@ async function clearExcept(folder, keep) {
 }
 
 // References
-const references = (await api(CMS_REFERENCES, { sort: 'order' })).map(reference);
+const references = (await api('references', { sort: 'order' })).map(reference);
 const refFolder = join(content, 'references');
 const refImages = join(assets, 'references');
 const refFiles = new Set();
@@ -194,8 +206,8 @@ await clearExcept(refFolder, refFiles);
 await clearExcept(refImages, refImageFiles);
 
 // About me
-const [aboutDoc] = await api(CMS_PAGES, { 'where[slug][equals]': CMS_ABOUT_SLUG });
-if (!aboutDoc) throw new Error(`Page "${CMS_ABOUT_SLUG}" is missing in the CMS (tenant ${TENANT})`);
+const [aboutDoc] = await api('pages', { 'where[slug][equals]': ABOUT_SLUG });
+if (!aboutDoc) throw new Error(`Page "${ABOUT_SLUG}" is missing in the CMS (tenant ${TENANT})`);
 const about = aboutPage(aboutDoc);
 const [intro, text] = paragraphs(about.body);
 if (!intro || !text) throw new Error('"Über mich" needs two paragraphs: intro and text');
@@ -217,9 +229,9 @@ await writeFile(
 );
 
 // Settings
-const [settings] = await api(CMS_SETTINGS, { depth: '0' });
+const [settings] = await api('settings', { depth: '0' });
 if (!settings) throw new Error(`Settings are missing in the CMS (tenant ${TENANT})`);
-const extra = settings.zusatz ?? {};
+const extra = settingsExtra(settings);
 const json = (data) => `${JSON.stringify(data, null, 2)}\n`;
 const settingsFolder = join(content, 'settings');
 await writeFile(join(settingsFolder, 'company.json'), json(company(settings, extra)));
