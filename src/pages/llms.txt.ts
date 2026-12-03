@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
     '',
     ...layers.map((l) => `- ${l.title}: ${l.text} (${l.items.join(', ')})`),
     '',
-    '## Pakete und Preise (netto, Festpreis)',
+    '## Pakete und Preise (Endpreise, Festpreis, keine Umsatzsteuer nach § 19 UStG)',
     '',
     ...packages.map((p) => `- ${p.name}: ${formatEuro(p.price, p.from)}, ${p.duration}. ${p.contents}`),
     '',
