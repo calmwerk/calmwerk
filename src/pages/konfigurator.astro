@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Email from '../components/Email.astro';
+import { packages, site } from '../data/site';
+import { formatEuro } from '../lib/format';
+import { withBase } from '../lib/url';
+
+// Scope chosen by the visitor → recommended package from the CMS price list.
+const scopes = [
+  { value: 'start', label: 'Visitenkarte', hint: 'Eine Seite oder wenige Unterseiten', pkg: 'Start-Website' },
+  { value: 'business', label: 'Website mit mehreren Bereichen', hint: 'Leistungen, Team, Referenzen, Anfragen', pkg: 'Business-Website' },
+  { value: 'shop', label: 'Mit Online-Shop', hint: 'Produkte verkaufen, Zahlung und Versand', pkg: 'Shopify-Shop' },
+].map((scope) => {
+  const pkg = packages.find((p) => p.name === scope.pkg);
+  if (!pkg) throw new Error(`Package "${scope.pkg}" is missing in src/content/settings/pricing.json`);
+  return { ...scope, pkg, summary: `${pkg.name} (${formatEuro(pkg.price, pkg.from)} netto, ${pkg.duration})` };
+});
+
+// Fonts and styles: the keys match data-font / data-style in global.css.
+const fonts = [
+  { value: 'text', label: 'Klar' },
+  { value: 'mark', label: 'Geometrisch' },
+  { value: 'serif', label: 'Klassisch' },
+  { value: 'mono', label: 'Technisch' },
+];
+const styles = [
+  { value: 'calm', label: 'Ruhig', hint: 'Viel Weißraum, feine Linien' },
+  { value: 'bold', label: 'Kräftig', hint: 'Große Farbfläche oben' },
+  { value: 'soft', label: 'Weich', hint: 'Runde Ecken, sanfte Flächen' },
+];
+const frames = [
+  { kind: 'desktop', caption: 'Desktop' },
+  { kind: 'phone', caption: 'Smartphone' },
+];
+---
+
+<BaseLayout
+  title="Ihr Auftritt – Calmwerk"
+  description="Stellen Sie Farbe, Logo, Schrift und Stil Ihrer künftigen Website ein und sehen Sie sofort eine Vorschau für Desktop und Smartphone. Mit Paket-Empfehlung und Anfrage per E-Mail."
+>
+  <a class="skip" href="#content">Zum Inhalt springen</a>
+  <SiteHeader variant="simple" />
+  <main id="content" class="cfg">
+    <div class="wrap">
+      <p class="label">Konfigurator</p>
+      <h1>Ihr Auftritt</h1>
+      <p class="lede">Wählen Sie Farbe, Logo, Schrift und Stil. Die Vorschau zeigt eine einfache Startseite mit Ihren Angaben, als Platzhalter für den späteren Entwurf.</p>
+      <p class="cfg-note">Ihre Angaben bleiben nur in diesem Browser auf diesem Gerät gespeichert. An Calmwerk geht nichts, bis Sie selbst auf „Anfrage senden“ klicken. Mehr dazu in der <a href={withBase('privacy.html#konfigurator')}>Datenschutzerklärung</a>.</p>
+      <noscript><p class="cfg-note">Der Konfigurator braucht JavaScript. Schreiben Sie mir gern direkt: <Email /></p></noscript>
+
+      <div class="cfg-grid">
+        <figure class="cfg-figure">
+          <div class="cfg-preview" data-cfg-preview data-font="text" data-style="calm" data-scope="business" aria-hidden="true">
+            {
+              frames.map((frame) => (
+                <div class={`cfg-frame cfg-${frame.kind}`}>
+                  <div class="cfg-site">
+                    <div class="cfg-bar">
+                      <span class="cfg-brand">
+                        <img data-cfg-logo alt="" hidden />
+                        <span data-cfg-logo-text>Ihr Logo</span>
+                      </span>
+                      <span class="cfg-links">
+                        <span>Leistungen</span>
+                        <span>Preise</span>
+                        <span class="cfg-cart">Warenkorb</span>
+                      </span>
+                    </div>
+                    <div class="cfg-hero">
+                      <p class="cfg-h">Ihre Überschrift steht hier.</p>
+                      <p>Ein Satz, der sagt, was Sie anbieten und für wen.</p>
+                      <span class="cfg-btn">Termin anfragen</span>
+                    </div>
+                    <div class="cfg-block">
+                      <p class="cfg-h2">Leistungen</p>
+                      <div class="cfg-cards">
+                        <span>Leistung eins</span>
+                        <span>Leistung zwei</span>
+                        <span>Leistung drei</span>
+                      </div>
+                    </div>
+                    <div class="cfg-block">
+                      <p class="cfg-h2">Preise</p>
+                      <div class="cfg-cards cfg-prices">
+                        <span>Basis<b>… €</b></span>
+                        <span>Plus<b>… €</b></span>
+                        <span>Komplett<b>… €</b></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <figcaption class="mono">Vorschau für Desktop und Smartphone mit Platzhaltertexten. Ihre Auswahl steht im Formular und in der Zusammenfassung.</figcaption>
+        </figure>
+
+        <form class="cfg-form" data-cfg-form>
+          <fieldset>
+            <legend>Farbe und Logo</legend>
+            <div class="cfg-field">
+              <label for="cfg-color">Hauptfarbe</label>
+              <div class="cfg-inline">
+                <input type="color" id="cfg-color" name="color" value="#a6895b" />
+                <output for="cfg-color" class="mono" data-cfg-color-out>#A6895B</output>
+              </div>
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-logo">Logo (PNG, JPG, WebP oder SVG)</label>
+              <input type="file" id="cfg-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="cfg-logo-hint" />
+              <p class="cfg-hint" id="cfg-logo-hint">Das Logo wird im Browser auf höchstens 256 Pixel verkleinert und nicht hochgeladen.</p>
+              <button type="button" class="btn ghost compact" data-cfg-logo-remove hidden>Logo entfernen</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Schrift</legend>
+            <div class="cfg-options">
+              {
+                fonts.map((font, i) => (
+                  <label class="cfg-option">
+                    <input type="radio" name="font" value={font.value} data-label={font.label} checked={i === 0} />
+                    <span class="cfg-sample" data-font={font.value}>{font.label}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Stil</legend>
+            <div class="cfg-options">
+              {
+                styles.map((style, i) => (
+                  <label class="cfg-option">
+                    <input type="radio" name="style" value={style.value} data-label={style.label} checked={i === 0} />
+                    <span>{style.label}<small>{style.hint}</small></span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Umfang</legend>
+            <div class="cfg-options">
+              {
+                scopes.map((scope) => (
+                  <label class="cfg-option">
+                    <input type="radio" name="scope" value={scope.value} data-label={scope.label} checked={scope.value === 'business'} />
+                    <span>{scope.label}<small>{scope.hint}</small></span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <section class="cfg-rec" aria-live="polite" aria-labelledby="cfg-rec-title">
+            <p class="label" id="cfg-rec-title">Empfehlung</p>
+            {
+              scopes.map((scope) => (
+                <div data-cfg-rec={scope.value} data-summary={scope.summary} hidden={scope.value !== 'business'}>
+                  <p class="cfg-rec-name">{scope.pkg.name}</p>
+                  <p class="cfg-rec-price">{formatEuro(scope.pkg.price, scope.pkg.from)} <span class="mono">netto · {scope.pkg.duration}</span></p>
+                  <p>{scope.pkg.contents}</p>
+                </div>
+              ))
+            }
+          </section>
+
+          <fieldset>
+            <legend>Anfrage senden</legend>
+            <div class="cfg-field">
+              <label for="cfg-email">Ihre E-Mail-Adresse (optional)</label>
+              <input type="email" id="cfg-email" name="email" autocomplete="email" />
+            </div>
+            <div class="cfg-field">
+              <label for="cfg-message">Nachricht (optional)</label>
+              <textarea id="cfg-message" name="message" rows="4"></textarea>
+            </div>
+            <label class="cfg-check">
+              <input type="checkbox" name="remember" aria-describedby="cfg-remember-hint" />
+              <span>Angaben merken</span>
+            </label>
+            <p class="cfg-hint" id="cfg-remember-hint">Ohne Haken merkt sich dieser Browser nur Farbe, Schrift, Stil und Umfang. Mit Haken auch Logo und E-Mail-Adresse. Die Nachricht wird nie gespeichert.</p>
+            <p class="cfg-hint">„Anfrage senden“ öffnet Ihr E-Mail-Programm mit einer Zusammenfassung. Erst wenn Sie die E-Mail dort abschicken, erhalte ich Ihre Angaben. Ein Logo hängen Sie bitte selbst an.</p>
+            <div class="ctas">
+              <button type="submit" class="btn">Anfrage senden <span class="arrow" aria-hidden="true">→</span></button>
+              <button type="reset" class="btn ghost">Eingaben zurücksetzen</button>
+            </div>
+            <p class="cfg-status" role="status" data-cfg-status></p>
+            <!-- The address is assembled by main.ts; configurator.ts reads it from this link. -->
+            <p class="cfg-hint">Oder direkt: <Email subject={`Anfrage ${site.name}`} /></p>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <script>
+    import '../scripts/configurator';
+  </script>
+</BaseLayout>

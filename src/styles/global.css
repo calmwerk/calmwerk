@@ -500,3 +500,91 @@ body:has(.site-header.on-dark)::before { background: var(--ink); }
   .stack-icon { width: 52px; }
   .stack-icon i { height: 7px; }
 }
+
+/* ---------- Configurator "Ihr Auftritt" (/konfigurator) ----------
+   The visitor's colour arrives as --cfg-accent (text colour on it: --cfg-on-accent, set by configurator.ts).
+   Everything else uses the existing tokens. */
+.cfg { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 96px); }
+.cfg h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 16px 0 20px; }
+.cfg .lede { margin-bottom: 16px; }
+.cfg-note { max-width: 66ch; color: var(--graphite); font-size: 15px; margin-top: 8px; }
+.cfg-note a, .cfg-hint a { text-underline-offset: 3px; }
+.cfg-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: clamp(32px, 5vw, 56px); }
+.cfg-figure { margin: 0; position: sticky; top: 96px; display: grid; gap: 12px; min-width: 0; }
+@media (max-width: 900px) { .cfg-grid { grid-template-columns: minmax(0, 1fr); } .cfg-figure { position: static; } }
+
+/* Preview: desktop and phone side by side; sizes follow the frame width (container units). */
+.cfg-preview { --cfg-accent: var(--brass); --cfg-on-accent: var(--ink); --cfg-font: var(--f-text); --cfg-radius: 0px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: clamp(10px, 2vw, 20px); align-items: end; }
+.cfg-frame { container-type: inline-size; overflow: hidden; background: var(--white); border: 1px solid var(--ink); }
+.cfg-desktop { aspect-ratio: 16 / 10; border-radius: 8px; }
+.cfg-desktop::before { content: ""; display: block; height: 4cqi; background: var(--paper); border-bottom: 1px solid var(--hair); }
+.cfg-phone { aspect-ratio: 9 / 19; border-radius: 14px; border-width: 4px; }
+.cfg-site { font-family: var(--cfg-font); color: var(--ink); font-size: 1.55cqi; line-height: 1.4; }
+.cfg-phone .cfg-site { font-size: 5.2cqi; }
+.cfg-site p { margin: 0; }
+.cfg-bar { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 1em 2em; }
+.cfg-brand { display: flex; align-items: center; min-width: 0; font-weight: 600; }
+.cfg-brand img { max-height: 2.4em; max-width: 9em; width: auto; }
+.cfg-links { display: flex; gap: 1.4em; color: var(--ink); opacity: .75; }
+.cfg-cart { display: none; }
+.cfg-preview[data-scope="shop"] .cfg-cart { display: inline; color: var(--ink); opacity: 1; border-bottom: 0.15em solid var(--cfg-accent); }
+.cfg-hero { padding: 3em 2em; display: grid; gap: 1em; justify-items: start; border-bottom: 1px solid var(--hair); transition: background .2s ease, color .2s ease; }
+.cfg-h { font-size: 2.6em; line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; max-width: 16ch; }
+.cfg-btn { background: var(--cfg-accent); color: var(--cfg-on-accent); padding: .7em 1.2em; border-radius: var(--cfg-radius); font-weight: 600; }
+.cfg-block { padding: 1.6em 2em 0; }
+.cfg-h2 { font-size: 1.3em; font-weight: 600; margin-bottom: .6em !important; }
+.cfg-h2::after { content: ""; display: block; width: 2em; height: .18em; margin-top: .3em; background: var(--cfg-accent); border-radius: var(--cfg-radius); }
+.cfg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; }
+.cfg-cards span { display: grid; gap: .3em; padding: 1em; border: 1px solid var(--hair); border-radius: var(--cfg-radius); background: var(--white); }
+.cfg-prices b { font-family: var(--f-mono); font-weight: 500; color: var(--ink); }
+.cfg-phone .cfg-bar { padding: 1em; }
+.cfg-phone .cfg-links span:not(.cfg-cart) { display: none; }
+.cfg-phone .cfg-hero { padding: 2em 1em; }
+.cfg-phone .cfg-h { font-size: 1.8em; }
+.cfg-phone .cfg-block { padding: 1.2em 1em 0; }
+.cfg-phone .cfg-cards { grid-template-columns: minmax(0, 1fr); gap: .6em; }
+/* Styles */
+.cfg-preview[data-style="bold"] .cfg-hero { background: var(--cfg-accent); color: var(--cfg-on-accent); border-bottom: 0; }
+.cfg-preview[data-style="bold"] .cfg-btn { background: var(--cfg-on-accent); color: var(--cfg-accent); }
+.cfg-preview[data-style="bold"] .cfg-h { font-weight: 700; }
+.cfg-preview[data-style="soft"] { --cfg-radius: 0.8em; }
+.cfg-preview[data-style="soft"] .cfg-hero { background: color-mix(in srgb, var(--cfg-accent) 14%, var(--white)); border-bottom: 0; }
+.cfg-preview[data-style="soft"] .cfg-btn { border-radius: 999px; }
+.cfg-preview[data-style="soft"] .cfg-cards span { border-color: transparent; background: color-mix(in srgb, var(--cfg-accent) 8%, var(--white)); }
+/* Fonts: the same keys for the preview and the samples in the form. */
+.cfg [data-font="text"] { --cfg-font: var(--f-text); }
+.cfg [data-font="mark"] { --cfg-font: var(--f-mark); }
+.cfg [data-font="serif"] { --cfg-font: Georgia, "Times New Roman", serif; }
+.cfg [data-font="mono"] { --cfg-font: var(--f-mono); }
+.cfg-sample { font-family: var(--cfg-font); font-size: 18px; }
+
+/* Form */
+.cfg-form { display: grid; gap: 32px; min-width: 0; }
+.cfg-form fieldset { margin: 0; padding: 18px 0 0; border: 0; border-top: 1px solid var(--ink); min-width: 0; display: grid; gap: 14px; }
+.cfg-form legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); }
+.cfg-field { display: grid; gap: 8px; justify-items: start; }
+.cfg-field label { font-weight: 500; font-size: 15px; }
+.cfg-field input:not([type="color"]), .cfg-field textarea { width: 100%; min-height: 44px; padding: 10px 12px; font: 16px/1.4 var(--f-text); color: var(--ink); background: var(--white); border: 1px solid var(--graphite); border-radius: 0; }
+.cfg-field input[type="file"] { padding: 6px; }
+.cfg-field input[type="file"]::file-selector-button { min-height: 32px; margin-right: 12px; padding: 4px 12px; font: 500 14px var(--f-text); color: var(--white); background: var(--ink); border: 0; cursor: pointer; }
+.cfg-inline { display: flex; align-items: center; gap: 12px; }
+.cfg input[type="color"] { width: 64px; height: 44px; padding: 2px; background: var(--white); border: 1px solid var(--graphite); cursor: pointer; }
+.cfg-hint { font-size: 14px; color: var(--graphite); }
+.cfg-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.cfg-option, .cfg-check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.cfg-option { padding: 10px 14px; background: var(--white); border: 1px solid var(--hair); }
+.cfg-option span { display: grid; gap: 2px; line-height: 1.3; }
+.cfg-option small { font-size: 13px; color: var(--graphite); }
+.cfg-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.cfg-option:has(input:focus-visible), .cfg-check:has(input:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
+.cfg-option input, .cfg-check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ink); }
+.cfg-rec { padding: 20px; background: var(--white); border: 1px solid var(--ink); display: grid; gap: 6px; }
+.cfg-rec > div { display: grid; gap: 6px; }
+.cfg-rec-name { font-size: 22px; font-weight: 500; }
+.cfg-rec-price { font-family: var(--f-mono); font-size: 16px; }
+.cfg-rec p:last-child { color: var(--graphite); font-size: 15px; }
+.cfg-form .btn { cursor: pointer; min-height: 44px; }
+.cfg-status:empty { display: none; }
+.cfg-status { font-size: 15px; padding: 10px 14px; border-left: 2px solid var(--brass); background: var(--white); }
+.cfg [hidden] { display: none !important; }
