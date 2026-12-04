@@ -2,6 +2,7 @@
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { site } from '../data/site';
 import Email from '../components/Email.astro';
+import { withBase } from '../lib/url';
 ---
 
 <LegalLayout title="Impressum – Calmwerk" description="Impressum von Calmwerk – Philipp Kremer, Karlsruhe: Anbieterkennzeichnung und Kontakt.">
@@ -25,6 +26,9 @@ import Email from '../components/Email.astro';
 
   <h2>Verbraucherstreitbeilegung</h2>
   <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+  <h2>Rechtliche Texte</h2>
+  <p>Es gelten die <a href={withBase('agb.html')}>Allgemeinen Geschäftsbedingungen</a> (für Unternehmer) und die <a href={withBase('privacy.html')}>Datenschutzerklärung</a>.</p>
 
   <h2>Haftung für Links</h2>
   <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>

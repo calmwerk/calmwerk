@@ -1,0 +1,65 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<LegalLayout title="AGB – Calmwerk" description="Allgemeine Geschäftsbedingungen von Calmwerk – Philipp Kremer, Karlsruhe, für Unternehmer." canonical={false}>
+  <h1>Allgemeine Geschäftsbedingungen</h1>
+  <p class="notice">Entwurf. Vor der Veröffentlichung und vor dem ersten Auftrag sollte ein Rechtsanwalt diesen Text prüfen.</p>
+
+  <h2>1. Geltungsbereich</h2>
+  <p>Diese Bedingungen gelten für alle Verträge zwischen {site.legalName}, {site.address.street}, {site.address.postalCode} {site.address.locality} (nachfolgend „Calmwerk“), und ihren Auftraggebern. Sie richten sich ausschließlich an Unternehmer im Sinne des § 14 BGB. Verträge mit Verbrauchern schließt Calmwerk nicht ab.</p>
+  <p>Abweichende Bedingungen des Auftraggebers gelten nur, wenn Calmwerk sie schriftlich bestätigt.</p>
+
+  <h2>2. Angebot und Vertragsschluss</h2>
+  <p>Die Angaben auf der Website sind unverbindliche Richtpreise. Verbindlich wird ein Auftrag erst mit einem schriftlichen Festpreisangebot nach dem Erstgespräch und dessen Annahme durch den Auftraggeber.</p>
+
+  <h2>3. Preise und Umsatzsteuer</h2>
+  <p>Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Sollte sich die Kleinunternehmerregelung ändern, gelten die dann gesetzlich vorgeschriebenen Angaben.</p>
+
+  <h2>4. Zahlung</h2>
+  <ul>
+    <li>50 % des Festpreises nach Auftragsbestätigung.</li>
+    <li>50 % des Festpreises nach Abnahme, mit Rechnung.</li>
+    <li>Rechnungen sind 14 Tage nach Rechnungsdatum fällig.</li>
+    <li>Betreuungsleistungen werden monatlich im Voraus abgerechnet.</li>
+  </ul>
+  <p>Bei Zahlungsverzug ist Calmwerk berechtigt, die Arbeiten auszusetzen und gesetzliche Verzugszinsen zu verlangen.</p>
+
+  <h2>5. Leistungsumfang und Änderungen</h2>
+  <p>Der Leistungsumfang ergibt sich aus dem Angebot. Änderungswünsche, die über den vereinbarten Umfang hinausgehen, werden gesondert angeboten und vom Auftraggeber schriftlich beauftragt.</p>
+
+  <h2>6. Mitwirkung des Auftraggebers</h2>
+  <p>Der Auftraggeber liefert Texte, Bilder, Logos, Zugänge und Freigaben rechtzeitig und vollständig. Verzögerungen, die daraus entstehen, gehen nicht zu Lasten von Calmwerk; vereinbarte Termine verschieben sich entsprechend.</p>
+
+  <h2>7. Abnahme</h2>
+  <p>Nach Fertigstellung teilt Calmwerk die Leistung mit. Der Auftraggeber prüft sie innerhalb von 14 Tagen. Offensichtliche Mängel meldet er in dieser Zeit. Nach Ablauf dieser Frist oder mit der ersten Nutzung der Website gilt die Leistung als abgenommen.</p>
+
+  <h2>8. Gewährleistung</h2>
+  <p>Es gelten die gesetzlichen Gewährleistungsrechte. Mängel beseitigt Calmwerk zunächst nach eigener Wahl durch Nachbesserung.</p>
+
+  <h2>9. Haftung</h2>
+  <p>Calmwerk haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper und Gesundheit sowie nach dem Produkthaftungsgesetz.</p>
+  <p>Bei leichter Fahrlässigkeit haftet Calmwerk nur bei Verletzung wesentlicher Vertragspflichten, und dann begrenzt auf den Auftragswert des jeweiligen Auftrags (Festpreis ohne Betreuungsleistungen).</p>
+
+  <h2>10. Betreuung</h2>
+  <p>Betreuungspakete laufen monatlich und sind jederzeit zum Monatsende kündbar, sofern im Angebot nichts anderes vereinbart ist.</p>
+
+  <h2>11. Nutzungsrechte und Drittanbieter</h2>
+  <p>Mit vollständiger Bezahlung erhält der Auftraggeber die Nutzungsrechte an der gelieferten Website und den individuell erstellten Gestaltungselementen. Standardbausteine, Vorlagen und Programmcode von Calmwerk bleiben Eigentum von Calmwerk; sie werden dem Auftraggeber zur Nutzung im Rahmen des Vertrags überlassen.</p>
+  <p>Kosten für Domains, Hosting, Shopify-Abonnements, Schriften, Bildlizenzen und andere Drittanbieter trägt der Auftraggeber, sofern nichts anderes vereinbart ist.</p>
+
+  <h2>12. Referenzen</h2>
+  <p>Calmwerk nennt den Auftraggeber als Referenz (Name, Branche, Bilder) nur nach dessen ausdrücklicher Zustimmung.</p>
+
+  <h2>13. Datenschutz</h2>
+  <p>Calmwerk verarbeitet personenbezogene Daten nach der <a href={withBase('privacy.html')}>Datenschutzerklärung</a>. Verarbeitet Calmwerk im Auftrag des Auftraggebers personenbezogene Daten (z. B. Kundendaten im Shop oder in Formularen), schließen die Parteien einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</p>
+
+  <h2>14. Schlussbestimmungen</h2>
+  <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gerichtsstand für alle Streitigkeiten ist Karlsruhe.</p>
+  <p>Sollte eine Bestimmung dieser Bedingungen unwirksam sein, bleibt die Wirksamkeit der übrigen unberührt. Die unwirksame Bestimmung ist durch eine wirksame zu ersetzen, die dem wirtschaftlichen Zweck am nächsten kommt.</p>
+
+  <h2>Stand</h2>
+  <p>Dezember 2026</p>
+</LegalLayout>
