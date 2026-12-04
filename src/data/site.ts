@@ -164,7 +164,7 @@ const care = carePlans[0];
 export const faq: Question[] = [
   {
     question: 'Was kostet eine Website bei Calmwerk?',
-    answer: `Eine Start-Website kostet ${priceText(start)}, eine Business-Website ${priceText(business)}, ein Shopify-Shop ${priceText(shop)}. Nach dem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. Alle Preise sind netto.`,
+    answer: `Eine Start-Website kostet ${priceText(start)}, eine Business-Website ${priceText(business)}, ein Shopify-Shop ${priceText(shop)}. Nach dem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. Alle Preise sind Endpreise, es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG).`,
   },
   {
     question: 'Wie lange dauert es, bis meine Website online ist?',

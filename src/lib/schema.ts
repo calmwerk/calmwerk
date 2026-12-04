@@ -51,7 +51,7 @@ export function homeSchema() {
               '@type': 'PriceSpecification',
               ...(p.from ? { minPrice: p.price } : { price: p.price }),
               priceCurrency: 'EUR',
-              valueAddedTaxIncluded: false,
+              valueAddedTaxIncluded: true, // Kleinunternehmer: no VAT, the price is the final price
             },
           })),
         },
