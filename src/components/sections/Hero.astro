@@ -1,5 +1,6 @@
 ---
 import Showcase from '../Showcase.astro';
+import { withBase } from '../../lib/url';
 ---
 
 <!-- Dark intro: statement centred, the running project showcase below. -->
@@ -11,6 +12,7 @@ import Showcase from '../Showcase.astro';
     <div class="ctas">
       <a class="btn light" href="#contact">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn ghost-light" href="#pricing">Preise ansehen</a>
+      <a class="btn ghost-light" href={withBase('konfigurator.html')}>Ihren Auftritt vorschauen</a>
     </div>
   </div>
   <Showcase />
