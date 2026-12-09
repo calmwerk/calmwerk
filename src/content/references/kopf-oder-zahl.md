@@ -3,7 +3,7 @@ title: "Kopf oder Zahl"
 kind: "own"
 industry: "Kleine App"
 order: 3
-published: true
+published: false
 image: "../../assets/references/kopf-oder-zahl.jpg"
 imageAlt: "Bildschirmfoto von Kopf oder Zahl"
 tech: "HTML · CSS · JavaScript · PWA"
