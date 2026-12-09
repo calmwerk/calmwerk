@@ -4,7 +4,7 @@ kind: "client"
 industry: "Tattoostudio"
 location: "Linkenheim-Hochstetten"
 order: 4
-published: false
+published: true
 image: "../../assets/references/boneshakers-ink.jpg"
 imageAlt: "Startseite der Website von Boneshakers Ink auf Desktop und Smartphone vor dem Foto einer Tattoo-Vorzeichnung"
 scope: "Neuentwicklung mit Astro, CMS-Anbindung, Hosting auf eigenem Server"
