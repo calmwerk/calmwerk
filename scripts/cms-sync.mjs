@@ -6,8 +6,8 @@
 // visitors never contact the CMS server.
 //
 // Mapping:
-//   References (clients and own)   → src/content/references/*.md (+ images in src/assets/references)
-//   Page "ueber-mich"              → src/content/about/philipp-kremer.md (1st paragraph intro, 2nd text, bold = highlight)
+//   Entries "references" (areas from src/content.config.ts) → src/content/references/<slug>.md (+ images in src/assets/references)
+//   Entry in "about"                                          → src/content/about/philipp-kremer.md (+ photo in src/assets/about)
 //   Settings                       → src/content/settings/company.json
 //   Settings → additional data     → src/content/settings/pricing.json, region in company.json
 //
@@ -26,32 +26,17 @@ const content = join(root, 'src', 'content');
 const assets = join(root, 'src', 'assets');
 
 // ---------- CMS fields ----------
-const ABOUT_SLUG = 'ueber-mich';
+/** File of "about me" (the page reads the entry "philipp-kremer" of the collection "about"). */
+const ABOUT_FILE = 'philipp-kremer';
 /** [current, legacy] collection names and tenant field. */
 const COLLECTIONS = {
-  references: ['references', 'referenzen'],
-  pages: ['pages', 'seiten'],
   settings: ['settings', 'einstellungen'],
 };
 const TENANT_FIELD = ['tenant', 'mandant'];
 
 const pick = (o, en, de) => o?.[en] ?? o?.[de];
 
-const reference = (r) => ({
-  title: r.title,
-  kind: r.kind ?? (r.art === 'eigen' ? 'own' : 'client'),
-  industry: pick(r, 'industry', 'branche'),
-  location: pick(r, 'location', 'ort'),
-  order: r.order,
-  published: r.published !== false,
-  scope: pick(r, 'scope', 'umfang'),
-  focus: pick(r, 'focus', 'fokus'),
-  tech: pick(r, 'tech', 'technik'),
-  image: r.image,
-  text: r.text,
-});
 
-const aboutPage = (p) => ({ body: pick(p, 'content', 'inhalt'), image: pick(p, 'image', 'bild') });
 
 const company = (s, extra) => ({
   email: s.email,
@@ -101,6 +86,26 @@ async function api(kind, params) {
   throw new Error(`Collection "${current}" not found in the CMS`);
 }
 
+/**
+ * Entries of one content area of this website (src/content.config.ts), with their images (depth 1).
+ * The CMS reads the areas from that file; an entry's fields are in `data`, its images in `images` (key = field).
+ */
+async function entries(area) {
+  const query = new URLSearchParams({
+    'where[tenant][equals]': TENANT,
+    'where[collection][equals]': area,
+    depth: '1',
+    limit: '500',
+    sort: 'order',
+  });
+  const url = `${CMS}/api/entries?${query}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`CMS responded with HTTP ${res.status} to ${url}`);
+  return (await res.json()).docs;
+}
+
+const imageOf = (entry, key) => entry.images?.find((i) => i.key === key)?.file;
+
 async function downloadImage(media, target) {
   if (!media?.url) throw new Error('Image missing in the CMS');
   const url = new URL(media.url, CMS);
@@ -110,14 +115,6 @@ async function downloadImage(media, target) {
   await writeFile(target, Buffer.from(await res.arrayBuffer()));
 }
 
-/** File name from a title: "JD Cosmetics · TIMEOUT" → "jd-cosmetics-timeout". */
-const slug = (s) =>
-  s
-    .toLowerCase()
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 const extension = (media) => (extname(media?.filename || '') || '.jpg').toLowerCase();
 
@@ -164,8 +161,6 @@ function markdown(richText) {
     .filter((s) => s.trim())
     .join('\n\n');
 }
-const paragraphs = (richText) => (richText?.root?.children ?? []).filter((b) => b.type === 'paragraph' && inline(b.children, false).trim());
-const boldText = (paragraph) => (paragraph?.children ?? []).filter((n) => n.type === 'text' && n.format & BOLD).map((n) => n.text).join('');
 
 async function clearExcept(folder, keep) {
   await mkdir(folder, { recursive: true });
@@ -175,30 +170,33 @@ async function clearExcept(folder, keep) {
 }
 
 // References
-const references = (await api('references', { sort: 'order' })).map(reference);
+const references = await entries('references');
 const refFolder = join(content, 'references');
 const refImages = join(assets, 'references');
 const refFiles = new Set();
 const refImageFiles = new Set();
-for (const r of references) {
-  const name = slug(r.title);
-  const image = `${name}${extension(r.image)}`;
-  await downloadImage(r.image, join(refImages, image));
+for (const entry of references) {
+  const d = entry.data ?? {};
+  const media = imageOf(entry, 'image');
+  const image = `${entry.slug}${extension(media)}`;
+  await downloadImage(media, join(refImages, image));
   const md = `${frontmatter({
-    title: r.title,
-    kind: r.kind,
-    industry: r.industry,
-    location: r.location,
-    order: r.order,
-    published: r.published,
+    title: d.title,
+    kind: d.kind,
+    industry: d.industry,
+    location: d.location,
+    order: d.order,
+    published: d.published !== false,
     image: `../../assets/references/${image}`,
-    imageAlt: r.image.alt,
-    scope: r.scope,
-    focus: r.focus,
-    tech: r.tech,
-  })}\n${markdown(r.text)}\n`;
-  await writeFile(join(refFolder, `${name}.md`), md);
-  refFiles.add(`${name}.md`);
+    imageAlt: d.imageAlt,
+    scope: d.scope,
+    focus: d.focus,
+    tech: d.tech,
+  })}
+${markdown(entry.content)}
+`;
+  await writeFile(join(refFolder, `${entry.slug}.md`), md);
+  refFiles.add(`${entry.slug}.md`);
   refImageFiles.add(image);
 }
 // Remove references here that were deleted in the CMS.
@@ -206,25 +204,24 @@ await clearExcept(refFolder, refFiles);
 await clearExcept(refImages, refImageFiles);
 
 // About me
-const [aboutDoc] = await api('pages', { 'where[slug][equals]': ABOUT_SLUG });
-if (!aboutDoc) throw new Error(`Page "${ABOUT_SLUG}" is missing in the CMS (tenant ${TENANT})`);
-const about = aboutPage(aboutDoc);
-const [intro, text] = paragraphs(about.body);
-if (!intro || !text) throw new Error('"Über mich" needs two paragraphs: intro and text');
+const [aboutEntry] = await entries('about');
+if (!aboutEntry) throw new Error(`No entry in the area "about" in the CMS (tenant ${TENANT})`);
+const about = aboutEntry.data ?? {};
+const photoMedia = imageOf(aboutEntry, 'photo');
 let photo;
-if (about.image) {
-  photo = `philipp-kremer${extension(about.image)}`;
+if (photoMedia) {
+  photo = `${ABOUT_FILE}${extension(photoMedia)}`;
   await clearExcept(join(assets, 'about'), new Set());
-  await downloadImage(about.image, join(assets, 'about', photo));
+  await downloadImage(photoMedia, join(assets, 'about', photo));
 }
 await writeFile(
-  join(content, 'about', 'philipp-kremer.md'),
+  join(content, 'about', `${ABOUT_FILE}.md`),
   frontmatter({
     photo: photo && `../../assets/about/${photo}`,
-    photoAlt: about.image?.alt ?? '',
-    intro: inline(intro.children, false).trim(),
-    text: inline(text.children, false).trim(),
-    highlight: boldText(text),
+    photoAlt: about.photoAlt ?? '',
+    intro: about.intro,
+    text: about.text,
+    highlight: about.highlight ?? '',
   }),
 );
 
